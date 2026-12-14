@@ -21,6 +21,9 @@ import { useT } from "@/i18n";
 
 // How long a loaded results page is shown without checking the server again.
 const PAGE_CACHE_FRESH_MS = 2 * 60 * 1000;
+// The server uses this one message for budgets and package prices (money() in requestValidation.ts),
+// so it's translated here, where it can only mean a search budget, not in the shared t.errors map.
+const SERVER_BUDGET_ERROR = "Price/budget must be a positive finite number below 1 billion";
 
 export default function VendorSection() {
   const { access, checking, revision } = useAccountAccess();
@@ -206,7 +209,8 @@ export default function VendorSection() {
             onBack={() => { setDetail(null); closeVendor(); }} /> : <MatchLoading />
         ) : busy && !data ? <MatchLoading /> : error ? (
         <div className="flex flex-col items-start gap-3">
-          <p role="alert">{t.errors[error.message] ?? error.message}</p>
+          <p role="alert">{error.message === SERVER_BUDGET_ERROR
+            ? t.planner.ai.budgetsError : t.errors[error.message] ?? error.message}</p>
           {error.upgrade || freeSearchUsed
             ? <MainButton size="small" href={paymentRoute()}>{freeSearchUsed ? t.results.getPlusToSearch : t.common.getPlus}</MainButton>
             : <MainButton size="small" href={ROUTES.weddingPlan}>{t.results.planAgain}</MainButton>}

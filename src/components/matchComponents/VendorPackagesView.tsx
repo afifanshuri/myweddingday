@@ -143,7 +143,7 @@ export default function VendorPackagesView({ match, onBack, backLabel, fromShort
     </div>}
 
     <header className="p-5 sm:p-7">
-      <p className="text-sm text-foreground/60">{t.vendor.serviceIn(shownService, places.join(", "))}</p>
+      <p className="text-sm text-foreground/60">{t.vendor.serviceIn(shownService, (places ?? []).join(", "))}</p>
       <h1 id="vendor-packages-title" className="libre-font mt-1 wrap-break-word text-3xl leading-tight text-(--positive-tertiary)">{vendor.vendorName}</h1>
       <p className="mt-2 flex items-center gap-1.5 text-sm text-(--positive-tertiary)">
         <FiStar aria-hidden="true" className="text-amber-600" />

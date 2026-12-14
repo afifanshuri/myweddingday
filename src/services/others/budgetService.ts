@@ -8,6 +8,16 @@ export function getCostInSen(serviceId: number, unitPrice: number, guests: numbe
   return Math.round(unitPrice * 100) * quantity;
 }
 
+/** A budget the match API accepts (see `money` in requestValidation.ts): positive, at most RM 1 billion. */
+export function isValidBudget(budget: number | undefined): boolean {
+  return budget !== undefined && Number.isFinite(budget) && budget > 0 && budget <= 1e9;
+}
+
+/** Selected services, in plan order, whose budget would make the search fail. */
+export function servicesWithoutBudget(services: number[], preferences: BasicPreferenceType[]): number[] {
+  return services.filter((id) => !isValidBudget(preferences.find((preference) => preference.serviceId === id)?.budget));
+}
+
 export function getBudgetSummary(services: number[], preferences: BasicPreferenceType[], packages: SelectedPackage[], guests: number) {
   const plannedCosts = services.map((id) => getCostInSen(id,
     preferences.find((preference) => preference.serviceId === id)?.budget ?? 0, guests));

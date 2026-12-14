@@ -9,7 +9,8 @@ import AIBudgetInput from "@/components/weddingDetailComponents/BudgetSliderInpu
 import ServiceTitleSection from "@/components/weddingDetailComponents/ServiceTitleSection";
 import DirectionButtons from "@/components/weddingDetailComponents/DirectionButtons";
 import FieldRenderer from "@/components/commonComponents/FieldRenderer";
-import { useT } from "@/i18n";
+import { serviceName, useT } from "@/i18n";
+import { isValidBudget } from "@/services/others/budgetService";
 import { useSelectedServices } from "@/hooks/useSelectedServices";
 import {
   clearHiddenCriteria,
@@ -65,6 +66,15 @@ export default function ServicePage({ serviceId: currentServiceId }: { serviceId
   const [confirmingReset, setConfirmingReset] = useState(false);
   // Remounts the budget input after a reset, so its slider range starts afresh too.
   const [resets, setResets] = useState(0);
+  const budget = preferencesList.find((preference) => preference.serviceId === currentServiceId)?.budget ?? 0;
+  // Shown under the budget once Continue is pressed without one, and cleared as soon as a valid budget is entered.
+  const [budgetMissing, setBudgetMissing] = useState(false);
+  const checkBudget = () => {
+    if (isValidBudget(budget)) return true;
+    setBudgetMissing(true);
+    document.getElementById(`ai-budget-${currentServiceId}`)?.focus();
+    return false;
+  };
 
   return (
     <div>
@@ -81,11 +91,9 @@ export default function ServicePage({ serviceId: currentServiceId }: { serviceId
         key={`${currentServiceId}:${resets}`}
         className="mb-10"
         service={currentService}
-        budget={
-          preferencesList.find(
-            (preference) => preference.serviceId === currentServiceId,
-          )?.budget ?? 0
-        }
+        budget={budget}
+        error={budgetMissing && !isValidBudget(budget)
+          ? t.planner.addBudget(serviceName(t, currentServiceId, currentService.serviceName)) : undefined}
         onChange={(budget) =>
           updatePreferenceDetails(currentServiceId, { budget })
         }
@@ -147,7 +155,7 @@ export default function ServicePage({ serviceId: currentServiceId }: { serviceId
               setConfirmingReset(false);
               setResets((count) => count + 1);
             }}>{t.planner.clearService(currentService.serviceName)}</MainButton>
-          </div> : <DirectionButtons>
+          </div> : <DirectionButtons canContinue={checkBudget}>
             <MainButton variant="danger-solid" onClick={() => setConfirmingReset(true)}>
               <VscDebugRestart aria-hidden="true" />
               {t.planner.resetService}

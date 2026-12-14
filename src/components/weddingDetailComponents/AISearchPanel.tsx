@@ -8,6 +8,7 @@ import { SERVICE_ID } from "@/config/serviceCriteria";
 import { usePreferenceStore } from "@/store/preferenceStore";
 import type { LocationType, ServiceType } from "@/types/dataTypes";
 import { serviceName, useT } from "@/i18n";
+import { servicesWithoutBudget } from "@/services/others/budgetService";
 
 const suggestions = [
   "Garden wedding",
@@ -54,19 +55,7 @@ export default function AISearchPanel({
     const nextErrors: typeof errors = {};
     if (!description.trim())
       nextErrors.description = t.planner.ai.describeError;
-    if (
-      selectedServices.some((service) => {
-        const budget = preferences.find(
-          (preference) => preference.serviceId === service.id,
-        )?.budget;
-        return (
-          !budget ||
-          !Number.isFinite(budget) ||
-          budget <= 0 ||
-          budget > 1000000000
-        );
-      })
-    )
+    if (servicesWithoutBudget(selectedServices.map((service) => service.id), preferences).length)
       nextErrors.budgets = t.planner.ai.budgetsError;
     setErrors(nextErrors);
     setShowReview(validDetails && Object.keys(nextErrors).length === 0);

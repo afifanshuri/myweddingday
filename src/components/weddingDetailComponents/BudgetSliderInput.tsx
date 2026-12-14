@@ -11,18 +11,23 @@ export default function BudgetSliderInput({
   service,
   budget,
   hasError = false,
+  error,
   className = "",
   onChange,
 }: {
   service: Pick<ServiceType, "id" | "serviceName">;
   budget: number;
+  /** Marks the field invalid; the message is shown elsewhere with the id "ai-budget-error" (AI search). */
   hasError?: boolean;
+  /** A message shown under this field and linked to it. */
+  error?: string;
   className?: string;
   onChange: (budget: number) => void;
 }) {
   const isCatering = service.id === SERVICE_ID.CATERING;
   const t = useT();
   const name = serviceName(t, service.id, service.serviceName);
+  const errorId = `budget-error-${service.id}`;
   const [sliderMax, setSliderMax] = useState(() =>
     Math.max(isCatering ? 200 : 20000, Number.isFinite(budget) ? budget : 0),
   );
@@ -72,8 +77,8 @@ export default function BudgetSliderInput({
               step="any"
               value={budget || ""}
               className="budget-input-amount"
-              aria-invalid={hasError}
-              aria-describedby={hasError ? "ai-budget-error" : undefined}
+              aria-invalid={hasError || !!error}
+              aria-describedby={error ? errorId : hasError ? "ai-budget-error" : undefined}
               onChange={(event) => changeBudget(Number(event.target.value))}
             />
           </div>
@@ -97,6 +102,7 @@ export default function BudgetSliderInput({
         <span>RM1</span>
         <span>RM{max.toLocaleString(t.intl)}</span>
       </div>
+      {error && <p id={errorId} className="mt-2 text-sm text-red-700">{error}</p>}
     </div>
   );
 }

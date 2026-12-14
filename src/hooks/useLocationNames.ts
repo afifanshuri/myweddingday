@@ -14,8 +14,8 @@ function loadNames() {
   return loading;
 }
 
-/** Names for location ids, in the order given; empty until loaded (and if loading fails). */
-export function useLocationNames(ids: number[]): string[] {
+/** Names for location ids, in the order given; null while loading, empty if loading failed. */
+export function useLocationNames(ids: number[]): string[] | null {
   // Kept in state (not read from the module during render) so React knows when the names arrive.
   const [names, setNames] = useState<Map<number, string> | null>(cached);
   useEffect(() => {
@@ -24,5 +24,5 @@ export function useLocationNames(ids: number[]): string[] {
     void loadNames().then((loaded) => { if (active) setNames(loaded); });
     return () => { active = false; };
   }, [names]);
-  return names ? ids.flatMap((id) => names.get(id) ?? []) : [];
+  return names ? ids.flatMap((id) => names.get(id) ?? []) : null;
 }
