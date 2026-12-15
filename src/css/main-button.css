@@ -44,20 +44,44 @@
     padding: 0;
   }
 
+  /* Unpadded (text links, cards): still at least 24x24 px to tap (WCAG 2.2 SC 2.5.8). */
   .main-button--size-none {
+    min-width: 1.5rem;
+    min-height: 1.5rem;
     padding: 0;
   }
 
+  /* Plum with white text: the one main action on a screen. White on plum is about 12:1. */
   .main-button--primary {
-    border: 1px solid var(--positive-secondary);
-    background: var(--positive);
-    color: var(--positive-tertiary);
-    box-shadow: 0 2px 5px rgb(55 59 43 / 8%);
+    border: 1px solid var(--positive-tertiary);
+    background: var(--positive-tertiary);
+    color: #fff;
+    box-shadow: 0 2px 5px rgb(74 38 59 / 12%);
   }
 
   .main-button--primary:hover:not(:disabled) {
-    background: var(--positive-secondary);
-    box-shadow: 0 3px 8px rgb(55 59 43 / 12%);
+    background: color-mix(in srgb, var(--positive-tertiary) 88%, white);
+    box-shadow: 0 3px 8px rgb(74 38 59 / 18%);
+  }
+
+  /* Busy: keeps full colour (it isn't disabled-looking), shows the spinner, and can't be pressed again. */
+  .main-button[aria-busy="true"] {
+    cursor: progress;
+    opacity: 1;
+  }
+
+  .main-button__spinner {
+    width: 1em;
+    height: 1em;
+    flex-shrink: 0;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 999px;
+    animation: main-button-spin 700ms linear infinite;
+  }
+
+  @keyframes main-button-spin {
+    to { transform: rotate(360deg); }
   }
 
   .main-button--secondary,
@@ -133,6 +157,10 @@
   @media (prefers-reduced-motion: reduce) {
     .main-button {
       transition: none;
+    }
+
+    .main-button__spinner {
+      animation-duration: 2s;
     }
   }
 }

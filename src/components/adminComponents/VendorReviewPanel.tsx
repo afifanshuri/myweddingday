@@ -72,11 +72,11 @@ export default function VendorReviewPanel({ vendorId, review, submission, onChan
     <div className="flex flex-wrap items-center justify-between gap-4">
       <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2">
         <h2 id="review-heading" className="libre-font flex min-w-0 flex-wrap items-center gap-3 text-xl text-(--positive-tertiary)">Vendor review <VendorStatusBadge status={review.status} reason={review.note} /></h2>
-        {submission?.submittedAt && <span className="inline-flex items-center gap-1.5 text-xs text-foreground/55" title={`Submitted by the vendor from a link, ${when(submission.submittedAt)}`}>
+        {submission?.submittedAt && <span className="inline-flex items-center gap-1.5 text-xs text-foreground/70" title={`Submitted by the vendor from a link, ${when(submission.submittedAt)}`}>
           <FiSend aria-hidden="true" />Submitted {shortDate(submission.submittedAt)}</span>}
-        {review.reviewedAt && <span className="inline-flex items-center gap-1.5 text-xs text-foreground/55" title={`Last reviewed ${when(review.reviewedAt)} (Malaysia time)`}>
+        {review.reviewedAt && <span className="inline-flex items-center gap-1.5 text-xs text-foreground/70" title={`Last reviewed ${when(review.reviewedAt)} (Malaysia time)`}>
           <FiCheckCircle aria-hidden="true" />Reviewed {shortDate(review.reviewedAt)}</span>}
-        {submission?.vendorEmail && <span className="inline-flex min-w-0 items-center gap-1.5 text-xs text-foreground/55" title="Vendor's email">
+        {submission?.vendorEmail && <span className="inline-flex min-w-0 items-center gap-1.5 text-xs text-foreground/70" title="Vendor's email">
           <FiMail aria-hidden="true" /><span className="truncate">{submission.vendorEmail}</span></span>}
       </div>
       <div className="flex flex-wrap gap-2">
@@ -94,9 +94,9 @@ export default function VendorReviewPanel({ vendorId, review, submission, onChan
     {/* What's going on with the vendor, and what to send them. */}
     {(waiting || toSend) && <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-3 border-t border-(--secondary) pt-4">
       {waiting ? <p className="flex min-w-0 flex-1 basis-60 items-center gap-2 text-sm text-foreground/75" title="Waiting for the vendor's changes">
-        <FiClock aria-hidden="true" className="shrink-0 text-amber-700" /><span className="shrink-0 text-foreground/55">Changes requested:</span>
+        <FiClock aria-hidden="true" className="shrink-0 text-amber-700" /><span className="shrink-0 text-foreground/70">Changes requested:</span>
         <span className="min-w-0 truncate">“{submission.fixNote}”</span>
-        <span className="inline-flex shrink-0 items-center gap-1 text-xs text-foreground/55" title={`Link works until ${when(submission.expiresAt)}`}>
+        <span className="inline-flex shrink-0 items-center gap-1 text-xs text-foreground/70" title={`Link works until ${when(submission.expiresAt)}`}>
           <FiLink aria-hidden="true" />Link until {shortDate(submission.expiresAt)}</span>
       </p> : <p className="flex min-w-0 flex-1 basis-60 items-center gap-2 text-sm text-foreground/75"><FiMessageCircle aria-hidden="true" className="shrink-0" />{toSend!.title}</p>}
       {toSend && <div role="group" aria-label="Send to the vendor" className="flex flex-wrap items-center gap-2">
@@ -114,7 +114,7 @@ export default function VendorReviewPanel({ vendorId, review, submission, onChan
           className={`${sendButton} border-(--tertiary) bg-white text-[#1f8f4e] hover:bg-(--secondary)`}>
           <FaWhatsapp aria-hidden="true" />WhatsApp</a>
         <button type="button" aria-label="Done" title="Done" onClick={() => { setToSend(null); setPreview(false); }}
-          className="grid size-9 place-items-center rounded-full text-foreground/50 hover:bg-(--secondary) focus-visible:outline-2 focus-visible:outline-(--positive-tertiary)">
+          className="grid size-9 place-items-center rounded-full text-foreground/70 hover:bg-(--secondary) focus-visible:outline-2 focus-visible:outline-(--positive-tertiary)">
           <FiX aria-hidden="true" /></button>
       </div>}
     </div>}
@@ -128,7 +128,7 @@ export default function VendorReviewPanel({ vendorId, review, submission, onChan
         <textarea value={note} maxLength={REVIEW_NOTE_MAX} rows={4} onChange={(event) => setNote(event.target.value)}
           className="rounded-lg border border-(--tertiary) p-2 text-sm" placeholder="For example: photos are missing, or prices need checking" />
       </label>
-      <p className="mt-1 text-right text-xs text-foreground/50">{note.length}/{REVIEW_NOTE_MAX}</p>
+      <p className="mt-1 text-right text-xs text-foreground/70">{note.length}/{REVIEW_NOTE_MAX}</p>
       {error && <p role="alert" className="mt-2 text-sm text-red-700">{error}</p>}
     </CustomDialog>
     <CustomDialog open={dialog === "fix"} onClose={() => setDialog(null)} onConfirm={() => { if (note.trim()) requestFixes(); else setError("Write what the vendor should change."); }}
@@ -142,7 +142,7 @@ export default function VendorReviewPanel({ vendorId, review, submission, onChan
         <textarea value={note} maxLength={SUBMISSION_LINK.fixNoteMax} rows={5} onChange={(event) => setNote(event.target.value)}
           className="rounded-lg border border-(--tertiary) p-2 text-sm" placeholder="For example: please add photos of the hall, and check the price of the Gold package" />
       </label>
-      <p className="mt-1 text-right text-xs text-foreground/50">{note.length}/{SUBMISSION_LINK.fixNoteMax}</p>
+      <p className="mt-1 text-right text-xs text-foreground/70">{note.length}/{SUBMISSION_LINK.fixNoteMax}</p>
       {error && <p role="alert" className="mt-2 text-sm text-red-700">{error}</p>}
     </CustomDialog>
   </section>;

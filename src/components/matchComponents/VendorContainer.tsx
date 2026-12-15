@@ -94,7 +94,7 @@ export default function VendorContainer({
         </div>
       </div>
       <div className="flex min-h-36 flex-1 flex-col gap-2 p-3 sm:min-h-44 sm:gap-3 sm:p-4">
-        {match.identityLocked && <div className="text-xs text-foreground/50"><LockedVendorDetail contact /></div>}
+        {match.identityLocked && <div className="text-xs text-foreground/70"><LockedVendorDetail contact /></div>}
         <p className="flex items-center gap-1.5 text-xs sm:gap-2 sm:text-sm">
           <FaStar aria-hidden="true" className="shrink-0 text-amber-500" />
           {match.vendor.rating == null
@@ -113,7 +113,6 @@ export default function VendorContainer({
               )}
           </p>
           {!match.identityLocked && <p
-            aria-hidden="true"
             className="mt-2 text-xs text-(--positive-tertiary) opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none [@media(hover:none)]:opacity-100 text-right"
           >
             {t.vendor.viewPackages}
@@ -142,8 +141,9 @@ export default function VendorContainer({
         exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.25 } }}
         transition={reduceMotion ? { duration: 0 } : { opacity: { duration: 3.2, repeat: Infinity, ease: "easeInOut" }, scale: { duration: 0.4 } }} />}
     </AnimatePresence>
+    {/* No aria-label: the card's own text (name, In budget, Top pick, rating, price, View packages) is its name,
+        so screen readers hear what couples compare and speech users can say what they see (WCAG 1.3.1, 2.5.3). */}
     <MainButton variant="custom" size="none" onClick={() => onSelect(match.vendor.id)}
-    aria-label={t.vendor.viewPackagesAria(match.vendor.vendorName, isSelected)}
     className={`${base} group cursor-pointer transition-colors duration-200 hover:bg-(--secondary) motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--positive-tertiary) ${isSelected ? "border-(--positive-tertiary) bg-white" : `hover:border-(--positive-secondary) ${topPick ? "border-(--positive) bg-(--background)" : "border-(--tertiary) bg-white"}`}`}>
     {content}
   </MainButton>{shortlist}</div>;

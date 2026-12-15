@@ -34,11 +34,11 @@ function StepPreview({ step }: { step: number }) {
         </p>
         <div className="grid grid-cols-2 gap-3">
           <div className="rounded-xl border border-(--tertiary) bg-white px-3 py-2.5">
-            <p className="text-[11px] text-foreground/55">Guests</p>
+            <p className="text-[11px] text-foreground/70">Guests</p>
             <p className="mt-1 text-sm font-medium">200 guests</p>
           </div>
           <div className="rounded-xl border border-(--tertiary) bg-white px-3 py-2.5">
-            <p className="text-[11px] text-foreground/55">Location</p>
+            <p className="text-[11px] text-foreground/70">Location</p>
             <p className="mt-1 text-sm font-medium">Selangor</p>
           </div>
         </div>
@@ -63,7 +63,7 @@ function StepPreview({ step }: { step: number }) {
           <div className="flex items-center justify-between gap-2">
             <div>
               <p className="text-xs font-medium">Photography</p>
-              <p className="mt-1 text-[11px] text-foreground/55">
+              <p className="mt-1 text-[11px] text-foreground/70">
                 Total budget
               </p>
             </div>
@@ -104,7 +104,7 @@ function StepPreview({ step }: { step: number }) {
           </span>
           <div className="min-w-0 flex-1">
             <p className="text-xs font-medium">{item.label}</p>
-            <p className="mt-1 text-xs text-foreground/60">{item.price}</p>
+            <p className="mt-1 text-xs text-foreground/70">{item.price}</p>
           </div>
           {item.topPick && (
             <span className="shrink-0 rounded-full bg-(--positive)/25 px-2 py-1 text-[10px] text-(--positive-tertiary)">
@@ -129,7 +129,7 @@ export default function HowItWorks() {
         <div className="mx-auto max-w-2xl text-center">
           <p className="mb-4 text-xs font-semibold tracking-widest text-(--positive-tertiary) uppercase">From your ideas to your shortlist</p>
           <h2 id="how-it-works-heading" className="libre-font text-3xl text-(--positive-tertiary) sm:text-4xl">How it works</h2>
-          <p className="mt-5 text-base leading-7 text-foreground/65">Find vendors that fit your wedding, your priorities, and your budget. Start with a few details and take it one step at a time.</p>
+          <p className="mt-5 text-base leading-7 text-foreground/70">Find vendors that fit your wedding, your priorities, and your budget. Start with a few details and take it one step at a time.</p>
         </div>
 
         <ol className="mt-12 grid gap-5 lg:grid-cols-3">
@@ -140,19 +140,19 @@ export default function HowItWorks() {
                 <span className="text-xs font-medium tracking-wider text-foreground/45">STEP 0{index + 1}</span>
               </div>
               <h3 className="libre-font text-xl text-(--positive-tertiary)">{title}</h3>
-              <p className="mt-3 mb-6 text-sm leading-6 text-foreground/65">{description}</p>
+              <p className="mt-3 mb-6 text-sm leading-6 text-foreground/70">{description}</p>
               <div aria-hidden="true" className="mt-auto rounded-2xl bg-(--background) p-4">
                 <StepPreview step={index} />
               </div>
             </li>
           ))}
         </ol>
-        <p className="mt-4 text-center text-xs text-foreground/50">Illustrative previews. Your details and results will vary.</p>
+        <p className="mt-4 text-center text-xs text-foreground/70">Illustrative previews. Your details and results will vary.</p>
 
         <div className="mt-10 flex flex-col items-start justify-between gap-5 rounded-2xl border border-(--tertiary) bg-(--secondary)/60 p-5 sm:flex-row sm:items-center sm:p-6">
           <div className="max-w-xl">
             <p className="text-sm font-medium text-(--positive-tertiary)">Prefer to describe your wedding in your own words?</p>
-            <p className="mt-2 text-sm leading-6 text-foreground/65">Try the AI search preview to describe your ideas and review your budgets. AI-generated matches are coming soon.</p>
+            <p className="mt-2 text-sm leading-6 text-foreground/70">Try the AI search preview to describe your ideas and review your budgets. AI-generated matches are coming soon.</p>
           </div>
           <MainButton href="/weddingplan" className="w-full shrink-0 sm:w-auto">Start planning your wedding</MainButton>
         </div>
@@ -174,7 +174,7 @@ export default function HowItWorks() {
           >
             {t.landing.how.title}
           </h2>
-          <p className="mt-5 text-base leading-7 text-foreground/65">
+          <p className="mt-5 text-base leading-7 text-foreground/70">
             {t.landing.how.text}
           </p>
         </div>

@@ -4,6 +4,11 @@ import { requirePageAccess } from "@/services/others/pageAccessService";
 import { ROUTES, canAccessRoute, getDefaultRoute, getSafeReturnPath } from "@/config/routes";
 import { PLANS } from "@/config/plans";
 import LoadingScreen from "@/components/commonComponents/LoadingScreen";
+import type { Metadata } from "next";
+import en from "@/i18n/messages/en";
+
+export const metadata: Metadata = { title: en.titles.getPlus };
+
 
 // Signed-in only, so there is no signed-out shell to validate as an instant navigation (see the account layout).
 export const instant = false;
@@ -32,11 +37,11 @@ async function PaymentContent({ searchParams }: Props) {
           <p className="mt-3 text-3xl font-semibold">
             RM{PLANS.plus.priceMYR} <span className="text-sm font-normal">one-time</span>
           </p>
-          <p className="mt-3 text-sm text-foreground/65">
+          <p className="mt-3 text-sm text-foreground/70">
             Includes {PLANS.plus.durationYears} year of access from purchase. No automatic renewal.
           </p>
         </div>
-        <p className="mt-6 font-normal text-foreground/60">
+        <p className="mt-6 font-normal text-foreground/70">
           Payment checkout is coming soon.
         </p>
         <MainButton

@@ -36,15 +36,15 @@ export default function UsersPage() {
   return <main className="mx-auto max-w-6xl px-4 py-8 sm:px-8">
     <div className="flex flex-wrap items-center justify-between gap-4">
       <div><h1 className="libre-font text-3xl text-(--positive-tertiary)">Users & access</h1>
-        <p className="mt-2 text-sm text-foreground/65">Manage account roles and one-year Plus passes.</p></div>
+        <p className="mt-2 text-sm text-foreground/70">Manage account roles and one-year Plus passes.</p></div>
       <AccountStatus />
     </div>
     {error && <p role="alert" className="mt-5 text-sm text-red-700">{error}</p>}
     {!visible ? (error ? <p role="alert" className="py-8">Accounts could not be loaded.</p> : <LoadingScreen label="Loading accounts…" backdrop={false} />) : <>
       <ul className="mt-6 divide-y divide-(--tertiary) overflow-hidden rounded-xl border border-(--tertiary) bg-white">
         {result.users.map((user) => <li key={user.userId} className="flex flex-col justify-between gap-4 p-5 lg:flex-row lg:items-center">
-          <div className="min-w-0"><p className="break-all font-medium">{user.email || "No email"}{user.userId === access.userId && <span className="text-xs text-foreground/50"> (you)</span>}</p>
-            <p className="mt-1 text-xs text-foreground/60">{user.isPaid ? "Paid" : "Free"} · {user.paidUntil ? `Pass expiry: ${new Date(user.paidUntil).toLocaleDateString("en-MY")}` : "No pass"}{user.role === "admin" && " · Admin access"}</p></div>
+          <div className="min-w-0"><p className="break-all font-medium">{user.email || "No email"}{user.userId === access.userId && <span className="text-xs text-foreground/70"> (you)</span>}</p>
+            <p className="mt-1 text-xs text-foreground/70">{user.isPaid ? "Paid" : "Free"} · {user.paidUntil ? `Pass expiry: ${new Date(user.paidUntil).toLocaleDateString("en-MY")}` : "No pass"}{user.role === "admin" && " · Admin access"}</p></div>
           <div className="flex flex-wrap items-center gap-2">
             <label className="flex items-center gap-2 text-xs">Role
               <select aria-label={`Role for ${user.email}`} value={user.role ?? "user"} disabled={busy || user.userId === access.userId}

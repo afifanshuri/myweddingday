@@ -75,7 +75,7 @@ export default function AISearchPanel({
             {t.planner.ai.preview}
           </span>
         </div>
-        <p className="mt-2 text-sm font-normal text-foreground/65">
+        <p className="mt-2 text-sm font-normal text-foreground/70">
           {t.planner.ai.intro}
         </p>
       </div>
@@ -116,7 +116,7 @@ export default function AISearchPanel({
         <legend className="text-sm">{t.planner.ai.budgetsLegend}</legend>
         <p
           id="ai-budget-help"
-          className="mt-1 text-xs font-normal text-foreground/60"
+          className="mt-1 text-xs font-normal text-foreground/70"
         >
           {t.planner.ai.budgetsHint}
         </p>
@@ -140,7 +140,7 @@ export default function AISearchPanel({
           ))}
         </div>
         {selectedServices.length === 0 && (
-          <p className="mt-3 text-sm font-normal text-foreground/60">
+          <p className="mt-3 text-sm font-normal text-foreground/70">
             {t.planner.ai.chooseServicesFirst}
           </p>
         )}
@@ -155,7 +155,7 @@ export default function AISearchPanel({
         )}
       </fieldset>
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-(--tertiary) pt-5">
-        <p className="text-xs font-normal text-foreground/60">
+        <p className="text-xs font-normal text-foreground/70">
           {t.planner.ai.previewOnly}
         </p>
         <MainButton
@@ -177,25 +177,25 @@ export default function AISearchPanel({
             <h3 id="ai-review-heading" className="libre-font text-xl">
               {t.planner.ai.reviewHeading}
             </h3>
-            <p className="mt-2 text-sm font-normal text-foreground/65">
+            <p className="mt-2 text-sm font-normal text-foreground/70">
               {t.planner.ai.reviewIntro}
             </p>
           </div>
           <dl className="grid gap-4 text-sm sm:grid-cols-2">
             <div>
-              <dt className="text-foreground/60">{t.planner.ai.couple}</dt>
+              <dt className="text-foreground/70">{t.planner.ai.couple}</dt>
               <dd>{details.coupleName}</dd>
             </div>
             <div>
-              <dt className="text-foreground/60">{t.planner.ai.weddingDate}</dt>
+              <dt className="text-foreground/70">{t.planner.ai.weddingDate}</dt>
               <dd>{details.date}</dd>
             </div>
             <div>
-              <dt className="text-foreground/60">{t.planner.ai.guests}</dt>
+              <dt className="text-foreground/70">{t.planner.ai.guests}</dt>
               <dd>{details.pax}</dd>
             </div>
             <div>
-              <dt className="text-foreground/60">{t.planner.ai.locations}</dt>
+              <dt className="text-foreground/70">{t.planner.ai.locations}</dt>
               <dd>
                 {locations
                   .filter((location) => details.locations.includes(location.id))
@@ -205,7 +205,7 @@ export default function AISearchPanel({
             </div>
           </dl>
           <div>
-            <p className="text-sm text-foreground/60">{t.planner.ai.serviceBudgets}</p>
+            <p className="text-sm text-foreground/70">{t.planner.ai.serviceBudgets}</p>
             <ul className="mt-1 space-y-1 text-sm font-normal">
               {selectedServices.map((service) => (
                 <li key={service.id}>
@@ -219,7 +219,7 @@ export default function AISearchPanel({
             </ul>
           </div>
           <div>
-            <p className="text-sm text-foreground/60">{t.planner.ai.yourDescription}</p>
+            <p className="text-sm text-foreground/70">{t.planner.ai.yourDescription}</p>
             <p className="mt-1 whitespace-pre-wrap break-words text-sm font-normal">
               {description}
             </p>
@@ -247,7 +247,7 @@ export default function AISearchPanel({
             </MainButton>
             <p
               id="ai-generation-note"
-              className="mt-2 text-center text-xs font-normal text-foreground/65"
+              className="mt-2 text-center text-xs font-normal text-foreground/70"
             >
               {t.planner.ai.generateNote}
             </p>

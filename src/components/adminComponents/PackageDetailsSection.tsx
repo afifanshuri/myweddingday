@@ -198,7 +198,7 @@ export default function PackageDetailSection({
           <label htmlFor={`package-tags-${pkg.id}`} className="text-sm">
             {f.tags}
           </label>
-          <p className="text-xs font-normal text-foreground/60">
+          <p className="text-xs font-normal text-foreground/70">
             {f.tagsHint}
           </p>
           <div className="flex flex-wrap gap-2 text-xs">

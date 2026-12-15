@@ -14,8 +14,8 @@ const STATE_STYLES: Record<SubmissionLinkState, string> = {
   open: "border-amber-300 bg-amber-50 text-amber-800",
   reopened: "border-amber-300 bg-amber-50 text-amber-800",
   submitted: "border-(--positive-secondary) bg-(--positive)/20 text-(--positive-tertiary)",
-  closed: "border-(--tertiary) bg-(--background) text-foreground/60",
-  cancelled: "border-(--tertiary) bg-(--background) text-foreground/60",
+  closed: "border-(--tertiary) bg-(--background) text-foreground/70",
+  cancelled: "border-(--tertiary) bg-(--background) text-foreground/70",
 };
 const day = (value: string) => new Date(value).toLocaleDateString("en-MY", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kuala_Lumpur" });
 
@@ -77,7 +77,7 @@ export default function SubmissionLinksPanel() {
 
   return <main className="mx-auto max-w-6xl px-4 py-8 sm:px-8">
     <h1 className="libre-font text-3xl text-(--positive-tertiary)">Submission links</h1>
-    <p className="mt-2 max-w-3xl text-sm text-foreground/65">
+    <p className="mt-2 max-w-3xl text-sm text-foreground/70">
       Create a link for a vendor to add their own listing, then send it to them yourself. Their listing goes to the review queue on the
       Vendors page and stays hidden from customers until you approve it. Links work for {SUBMISSION_LINK.lifetimeDays} days and stop working once the vendor submits.
     </p>
@@ -103,7 +103,7 @@ export default function SubmissionLinksPanel() {
         <h2 className="font-medium">Link for {created.label} is ready</h2>
         <button type="button" className="text-xs underline" onClick={() => setCreated(null)}>Done</button>
       </div>
-      <p className="text-xs text-foreground/65">Copy it now and send it to the vendor (for example on WhatsApp). For security the full link is shown only once; if it&apos;s lost, cancel it and create a new one.</p>
+      <p className="text-xs text-foreground/70">Copy it now and send it to the vendor (for example on WhatsApp). For security the full link is shown only once; if it&apos;s lost, cancel it and create a new one.</p>
       <CopyBox label="Link" value={created.url} />
       <CopyBox label="Message to send" value={created.message.body} multiline />
     </section>}
@@ -118,7 +118,7 @@ export default function SubmissionLinksPanel() {
                 {expired(link) ? "Expired" : SUBMISSION_LINK_STATE_LABELS[link.state]}
               </span>
             </p>
-            <p className="mt-1 text-xs text-foreground/60">
+            <p className="mt-1 text-xs text-foreground/70">
               Created {day(link.createdAt)}
               {(link.state === "open" || link.state === "reopened") && ` · ${expired(link) ? "expired" : "works until"} ${day(link.expiresAt)}`}
               {link.submittedAt && ` · submitted ${day(link.submittedAt)}`}

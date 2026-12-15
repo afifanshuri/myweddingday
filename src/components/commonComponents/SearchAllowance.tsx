@@ -42,9 +42,9 @@ export default function SearchAllowance() {
   }, [access.userId, checking, revision]);
 
   if (checking || !access.userId) return null;
-  if (access.role === "admin") return <p className="text-xs text-foreground/60">{t.allowance.unlimited}</p>;
-  if (access.isPaid) return <p className="text-xs text-foreground/60">{t.allowance.plusPlan}</p>;
-  return <p role="status" className="text-xs text-foreground/60">
+  if (access.role === "admin") return <p className="text-xs text-foreground/80">{t.allowance.unlimited}</p>;
+  if (access.isPaid) return <p className="text-xs text-foreground/80">{t.allowance.plusPlan}</p>;
+  return <p role="status" className="text-xs text-foreground/80">
     {error ? t.allowance.unavailable
       : !usage ? t.allowance.checking
         : usage.remaining ? t.allowance.freeAvailable(PLANS.free.manualSearches)

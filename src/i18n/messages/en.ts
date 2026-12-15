@@ -14,6 +14,7 @@ const en = {
   common: {
     back: "Back",
     continue: "Continue",
+    skipToContent: "Skip to content",
     cancel: "Cancel",
     confirm: "Confirm",
     close: "Close",
@@ -363,7 +364,6 @@ const en = {
     priceUnavailable: "Price unavailable",
     perPax: "/ pax",
     viewPackages: "View packages →",
-    viewPackagesAria: (name: string, selected: boolean) => `View packages for ${name}${selected ? ", package selected for your budget" : ""}`,
     lockedLabel: (service: string) => `this ${service.toLowerCase()} vendor`,
     lockedPreview: (service: string) => `${service} vendor preview, details locked`,
     lockedName: "Vendor name locked",
@@ -514,7 +514,7 @@ const en = {
   },
   landing: {
     navAria: "Main navigation",
-    backToTop: "My Wedding Day, back to top",
+    backToTop: "myweddingday, back to top",
     howItWorks: "How it works",
     pricingLink: "Pricing",
     login: "Login",
@@ -523,7 +523,7 @@ const en = {
     heroService: "wedding service",
     /** The word that rotates in the headline. */
     rotating: ["wedding venue", "catering", "makeup artist", "photographer", "bridal outfit", "pelamin"],
-    heroText: "Describe your wedding. Choose freely from over 10,000+ wedding vendors, tailored exactly to your liking",
+    heroText: "Tell us your budget and what matters most. We'll match you with vendors that fit, each one reviewed by our team.",
     startPlanning: "Start Planning",
     heroMeta: "6 Categories - Takes about 5 minutes",
     how: {
@@ -713,6 +713,22 @@ const en = {
       "Solekan Sanding": "Bersanding makeup",
       "Di Lokasi Pelanggan": "At your location",
     } as Record<string, string>,
+  },
+  /** Browser-tab titles; the root layout adds " · myweddingday" to each, except home. */
+  titles: {
+    home: "myweddingday · Wedding vendors that fit your budget",
+    signIn: "Sign in",
+    createAccount: "Create account",
+    forgotPassword: "Forgot password",
+    resetPassword: "Reset password",
+    planner: "Plan your wedding",
+    results: "Your matches",
+    dashboard: "Dashboard",
+    settings: "Settings",
+    getPlus: "Get Plus",
+    admin: "Admin",
+    notFound: "Page not found",
+    addListing: "Add your listing",
   },
 };
 

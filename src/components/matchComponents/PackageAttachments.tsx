@@ -18,7 +18,7 @@ export default function PackageAttachments({ attachments, packageName, chosen, a
   const [open, setOpen] = useState(false);
   const files = attachments.filter((file) => file.url);
   if (!files.length && !action) return null;
-  const muted = chosen ? "text-white/80" : "text-foreground/55";
+  const muted = chosen ? "text-white/80" : "text-foreground/70";
 
   return <div className="mt-4">
     <div className="flex items-center justify-between gap-3">

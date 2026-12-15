@@ -143,11 +143,11 @@ export default function VendorPackagesView({ match, onBack, backLabel, fromShort
     </div>}
 
     <header className="p-5 sm:p-7">
-      <p className="text-sm text-foreground/60">{t.vendor.serviceIn(shownService, (places ?? []).join(", "))}</p>
+      <p className="text-sm text-foreground/70">{t.vendor.serviceIn(shownService, (places ?? []).join(", "))}</p>
       <h1 id="vendor-packages-title" className="libre-font mt-1 wrap-break-word text-3xl leading-tight text-(--positive-tertiary)">{vendor.vendorName}</h1>
       <p className="mt-2 flex items-center gap-1.5 text-sm text-(--positive-tertiary)">
         <FiStar aria-hidden="true" className="text-amber-600" />
-        {rating ? <span aria-label={t.vendor.ratingAria(rating)}>{rating}</span> : <span className="text-foreground/60">{t.vendor.notRated}</span>}
+        {rating ? <span aria-label={t.vendor.ratingAria(rating)}>{rating}</span> : <span className="text-foreground/70">{t.vendor.notRated}</span>}
       </p>
       {vendor.detail && <p className="mt-4 max-w-[62ch] whitespace-pre-wrap wrap-break-word leading-7 text-foreground/80">{vendor.detail}</p>}
       {(phone || socials.length > 0) && <nav aria-label={t.vendor.socialAria(vendor.vendorName)} className="mt-5 flex flex-wrap gap-2">
@@ -168,10 +168,10 @@ export default function VendorPackagesView({ match, onBack, backLabel, fromShort
     <div>
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h2 className="libre-font text-xl text-(--positive-tertiary)">{t.vendor.packagesAvailable}</h2>
-        {packages.length > 1 && <p className="text-xs text-foreground/60">{t.vendor.lowestFirst}</p>}
+        {packages.length > 1 && <p className="text-xs text-foreground/70">{t.vendor.lowestFirst}</p>}
       </div>
       {/* Without the service in the plan there are no Choose buttons, so say why. */}
-      {!inPlan && <p className="mt-1 text-sm text-foreground/60">{t.vendor.notInPlan(shownService)}</p>}
+      {!inPlan && <p className="mt-1 text-sm text-foreground/70">{t.vendor.notInPlan(shownService)}</p>}
 
       {packages.length === 0
         ? <div className="mt-5 flex flex-col items-center gap-3 rounded-2xl border border-dashed border-(--tertiary) px-5 py-10 text-center text-sm">

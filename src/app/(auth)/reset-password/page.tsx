@@ -7,6 +7,11 @@ import { createClient } from "@/utils/supabase/server";
 import { ROUTES } from "@/config/routes";
 import { RECOVERY_SESSION_COOKIE } from "@/config/auth";
 import LoadingScreen from "@/components/commonComponents/LoadingScreen";
+import type { Metadata } from "next";
+import en from "@/i18n/messages/en";
+
+export const metadata: Metadata = { title: en.titles.resetPassword };
+
 
 // Reached from a password-reset link (/auth/confirm signs the user in first) or by a signed-in user changing their password.
 async function ResetPasswordContent() {

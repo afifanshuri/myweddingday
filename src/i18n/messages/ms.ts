@@ -12,6 +12,7 @@ const ms: Messages = {
   common: {
     back: "Kembali",
     continue: "Teruskan",
+    skipToContent: "Langkau ke kandungan",
     cancel: "Batal",
     confirm: "Sahkan",
     close: "Tutup",
@@ -405,7 +406,6 @@ const ms: Messages = {
     priceUnavailable: "Harga tidak tersedia",
     perPax: "/ pax",
     viewPackages: "Lihat pakej →",
-    viewPackagesAria: (name, selected) => `Lihat pakej ${name}${selected ? ", pakej dipilih untuk bajet anda" : ""}`,
     lockedLabel: (service) => `vendor ${service.toLowerCase()} ini`,
     lockedPreview: (service) => `Pratonton vendor ${service}, butiran dikunci`,
     lockedName: "Nama vendor dikunci",
@@ -554,7 +554,7 @@ const ms: Messages = {
   },
   landing: {
     navAria: "Navigasi utama",
-    backToTop: "My Wedding Day, kembali ke atas",
+    backToTop: "myweddingday, kembali ke atas",
     howItWorks: "Cara ia berfungsi",
     pricingLink: "Harga",
     login: "Log masuk",
@@ -562,7 +562,7 @@ const ms: Messages = {
     heroAfter: "kini lebih mudah.",
     heroService: "perkhidmatan perkahwinan",
     rotating: ["tempat majlis", "katering", "mak andam", "jurugambar", "busana pengantin", "pelamin"],
-    heroText: "Ceritakan majlis anda. Pilih dengan bebas daripada lebih 10,000 vendor perkahwinan, disesuaikan mengikut citarasa anda",
+    heroText: "Beritahu kami bajet anda dan apa yang paling penting. Kami padankan anda dengan vendor yang sesuai, setiap satunya disemak oleh pasukan kami.",
     startPlanning: "Mula Merancang",
     heroMeta: "6 Kategori - Kira-kira 5 minit",
     how: {
@@ -669,6 +669,22 @@ const ms: Messages = {
       "Lelaki": "Pengantin Lelaki",
       "Perempuan": "Pengantin Perempuan",
     },
+  },
+  // Ready for TASK-104: page titles are English until the server knows the language.
+  titles: {
+    home: "myweddingday · Vendor perkahwinan ikut bajet anda",
+    signIn: "Log masuk",
+    createAccount: "Cipta akaun",
+    forgotPassword: "Lupa kata laluan",
+    resetPassword: "Set semula kata laluan",
+    planner: "Rancang majlis anda",
+    results: "Padanan anda",
+    dashboard: "Papan Pemuka",
+    settings: "Tetapan",
+    getPlus: "Dapatkan Plus",
+    admin: "Admin",
+    notFound: "Halaman tidak dijumpai",
+    addListing: "Tambah penyenaraian anda",
   },
 };
 

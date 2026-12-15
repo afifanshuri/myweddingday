@@ -33,9 +33,7 @@ export default function RotatingService() {
   }, [reducedMotion]);
 
   return (
-    <>
-      <span className="sr-only">{t.landing.heroService}</span>
-      <motion.span
+    <motion.span
         aria-hidden="true"
         className="relative inline-block shrink-0 text-left italic text-(--positive)"
         initial={false}
@@ -61,6 +59,5 @@ export default function RotatingService() {
           </motion.span>
         </AnimatePresence>
       </motion.span>
-    </>
   );
 }

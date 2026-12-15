@@ -2,6 +2,11 @@ import { ROUTES } from "@/config/routes";
 import MainButton from "@/components/commonComponents/MainButton";
 import AdminAccessBoundary from "@/components/adminComponents/AdminAccessBoundary";
 import AccountNavigation from "@/components/commonComponents/AccountNavigation";
+import type { Metadata } from "next";
+import en from "@/i18n/messages/en";
+
+export const metadata: Metadata = { title: en.titles.admin };
+
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return <AdminAccessBoundary>

@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { ROUTES, paymentRoute, serviceCriteriaRoute } from "@/config/routes";
 import { useAccountAccess } from "../commonComponents/AccountAccessProvider";
 import { useFreeSearchUsed } from "@/store/searchUsage";
-import { useRef, useState, type ReactNode } from "react";
+import { useRef, useState, useTransition, type ReactNode } from "react";
 import SearchConfirmDialog from "./SearchConfirmDialog";
 import Link from "next/link";
 import { servicesWithoutBudget } from "@/services/others/budgetService";
@@ -23,6 +23,7 @@ export default function DirectionButtons({ children, canContinue }: { children?:
   const freeSearchUsed = useFreeSearchUsed(access, checking);
   const submitted = useRef(false);
   const [confirming, setConfirming] = useState(false);
+  const [navigating, startNavigation] = useTransition();
   // Services the search would be rejected for (no budget), listed with links back to their steps.
   const [missingBudgets, setMissingBudgets] = useState<number[]>([]);
   // A free account's one search can't be undone, so it confirms the details first. Plus and admins search straight away.
@@ -63,7 +64,9 @@ export default function DirectionButtons({ children, canContinue }: { children?:
       submitted.current = true;
       usePreferenceStore.getState().beginManualSearch();
     }
-    router.push(nextPath);
+    // Going forward can wait on the next step (or the search) to load, so Continue shows it's working.
+    if (direction === "next") startNavigation(() => router.push(nextPath));
+    else router.push(nextPath);
   };
   // The last step starts a search. A free account that has used its one search is offered Plus instead.
   const lastStep = currentPath !== ROUTES.weddingPlan
@@ -75,7 +78,7 @@ export default function DirectionButtons({ children, canContinue }: { children?:
       <MainButton variant="secondary" onClick={() => changePage("back")}>{t.common.back}</MainButton>
       {lastStep && freeSearchUsed
         ? <MainButton href={paymentRoute(ROUTES.match)}>{t.planner.getPlusToSearch}</MainButton>
-        : <MainButton onClick={() => changePage("next")}>{t.common.continue}</MainButton>}
+        : <MainButton pending={navigating} onClick={() => changePage("next")}>{t.common.continue}</MainButton>}
       {missingBudgets.length > 0 && <div role="alert" className="w-full text-left text-sm text-red-700 sm:text-right">
         <p>{t.planner.missingBudgets}</p>
         <ul className="mt-1 flex flex-wrap gap-x-4 sm:justify-end">

@@ -18,6 +18,7 @@ import { ROUTES, paymentRoute } from "@/config/routes";
 import { SEARCH } from "@/config/plans";
 import { planHasContent } from "@/config/weddingPlan";
 import { serviceName as displayServiceName, useT } from "@/i18n";
+import MainButton from "./MainButton";
 
 type Named = { id: number; name: string };
 const DAY = 24 * 60 * 60 * 1000;
@@ -33,15 +34,13 @@ function daysUntil(date: string, now: number) {
   return Math.round((new Date(`${date}T00:00:00`).getTime() - startOfDay(now)) / DAY);
 }
 
-const button = "inline-flex min-h-10 items-center justify-center gap-2 rounded-full px-4 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--positive-tertiary)";
-const primary = `${button} bg-(--positive-tertiary) text-white hover:bg-(--positive-tertiary)/90`;
-const secondary = `${button} border border-(--tertiary) bg-white text-(--positive-tertiary) hover:bg-(--secondary)`;
-const disabled = `${button} cursor-not-allowed border border-(--tertiary) text-foreground/40`;
+// The locked "Edit preferences" isn't a button, so it keeps its own look, sized like MainButton.
+const disabled = "inline-flex min-h-11 cursor-not-allowed items-center justify-center gap-2 rounded-[0.875rem] border border-(--tertiary) px-5 text-sm font-semibold text-foreground/40";
 
 function Card({ title, icon, children, aside }: { title: string; icon: ReactNode; children: ReactNode; aside?: ReactNode }) {
   return <section aria-label={title} className="rounded-2xl border border-(--tertiary) bg-white p-5">
     <div className="mb-4 flex items-center justify-between gap-3">
-      <h2 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-foreground/55">{icon}{title}</h2>
+      <h2 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-foreground/70">{icon}{title}</h2>
       {aside}
     </div>
     {children}
@@ -71,8 +70,8 @@ export default function DashboardPlan({ services }: { services: Named[] }) {
   if (!hasPlan) {
     return <section className="rounded-2xl border border-(--tertiary) bg-white px-6 py-12 text-center">
       <h1 className="libre-font text-2xl text-(--positive-tertiary)">{t.dashboard.emptyTitle}</h1>
-      <p className="mx-auto mt-2 max-w-[40ch] text-sm text-foreground/60">{t.dashboard.emptyText}</p>
-      <Link href={ROUTES.weddingPlan} className={`${primary} mt-6`}>{t.dashboard.start} <FiArrowRight aria-hidden="true" /></Link>
+      <p className="mx-auto mt-2 max-w-[40ch] text-sm text-foreground/70">{t.dashboard.emptyText}</p>
+      <MainButton href={ROUTES.weddingPlan} className="mt-6">{t.dashboard.start} <FiArrowRight aria-hidden="true" /></MainButton>
     </section>;
   }
 
@@ -88,7 +87,7 @@ export default function DashboardPlan({ services }: { services: Named[] }) {
     <header className="flex flex-wrap items-end justify-between gap-4 pb-2">
       <div className="min-w-0">
         <h1 className="libre-font truncate text-2xl text-(--positive-tertiary) sm:text-3xl">{details.coupleName.trim() || t.dashboard.yourWedding}</h1>
-        <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-foreground/60">
+        <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-foreground/70">
           <FiCalendar aria-hidden="true" className="size-4" />
           {details.date
             ? <>{new Date(`${details.date}T00:00:00`).toLocaleDateString(t.intl, { day: "numeric", month: "long", year: "numeric" })}
@@ -102,8 +101,12 @@ export default function DashboardPlan({ services }: { services: Named[] }) {
           {failed && <span className="inline-flex items-center gap-1.5"><FiCloudOff aria-hidden="true" className="size-4" /> {t.dashboard.notSaved}</span>}
         </span>
         {freeSearchUsed
-          ? <span aria-disabled="true" title={t.dashboard.editLockedTitle} className={disabled}><FiLock aria-hidden="true" /> {t.dashboard.editPreferences}</span>
-          : <Link href={ROUTES.weddingPlan} className={secondary}><FiEdit2 aria-hidden="true" /> {t.dashboard.editPreferences}</Link>}
+          // The reason is shown as text, not a tooltip: phones never show tooltips.
+          ? <span className="flex flex-col items-end gap-1 text-right">
+              <span aria-disabled="true" className={disabled}><FiLock aria-hidden="true" /> {t.dashboard.editPreferences}</span>
+              <span className="text-xs text-foreground/70">{t.dashboard.editLockedTitle}</span>
+            </span>
+          : <MainButton href={ROUTES.weddingPlan} variant="secondary"><FiEdit2 aria-hidden="true" /> {t.dashboard.editPreferences}</MainButton>}
       </div>
     </header>
 
@@ -113,37 +116,37 @@ export default function DashboardPlan({ services }: { services: Named[] }) {
           ? <div className="flex flex-col gap-4">
             <div>
               <p className="libre-font text-xl text-(--positive-tertiary)">{t.dashboard.matchesReady}</p>
-              <p className="mt-1 text-sm leading-6 text-foreground/60">{t.dashboard.savedUntil(savedUntil(resultsUntil!))}</p>
+              <p className="mt-1 text-sm leading-6 text-foreground/70">{t.dashboard.savedUntil(savedUntil(resultsUntil!))}</p>
             </div>
-            <Link href={ROUTES.match} className={`${primary} self-start`}>{t.dashboard.viewMatches} <FiArrowRight aria-hidden="true" /></Link>
+            <MainButton href={ROUTES.match} className="self-start">{t.dashboard.viewMatches} <FiArrowRight aria-hidden="true" /></MainButton>
           </div>
           : <div className="flex flex-col gap-4">
             <div>
               <p className="libre-font text-xl text-(--positive-tertiary)">{search ? t.dashboard.expiredTitle : t.dashboard.noSearchTitle}</p>
-              <p className="mt-1 text-sm leading-6 text-foreground/60">{search
+              <p className="mt-1 text-sm leading-6 text-foreground/70">{search
                 ? freeSearchUsed ? t.dashboard.expiredFree : t.dashboard.expiredPlus
                 : t.dashboard.noSearchText}</p>
             </div>
             {freeSearchUsed
-              ? <Link href={paymentRoute(ROUTES.dashboard)} className={`${primary} self-start`}><FiLock aria-hidden="true" /> {t.common.getPlus}</Link>
-              : <Link href={ROUTES.weddingPlan} className={`${primary} self-start`}>{search ? t.dashboard.searchAgain : t.dashboard.findVendors} <FiArrowRight aria-hidden="true" /></Link>}
+              ? <MainButton href={paymentRoute(ROUTES.dashboard)} className="self-start"><FiLock aria-hidden="true" /> {t.common.getPlus}</MainButton>
+              : <MainButton href={ROUTES.weddingPlan} className="self-start">{search ? t.dashboard.searchAgain : t.dashboard.findVendors} <FiArrowRight aria-hidden="true" /></MainButton>}
           </div>}
         {!plus && details.services.length > 0 && <Link href={paymentRoute(ROUTES.dashboard)}
-          className="mt-4 flex items-center gap-2 border-t border-(--secondary) pt-3 text-xs text-foreground/60 hover:text-(--positive-tertiary)">
+          className="mt-4 flex items-center gap-2 border-t border-(--secondary) pt-3 text-xs text-foreground/70 hover:text-(--positive-tertiary)">
           <FiLock aria-hidden="true" className="size-3.5" /> {t.dashboard.freeLine} <span className="font-medium underline underline-offset-4">{t.dashboard.unlockAll}</span>
         </Link>}
       </Card>
 
       <Card title={t.dashboard.budget} icon={<span aria-hidden="true" className="text-[0.7rem] font-bold">RM</span>}>
         {plannedSen === null
-          ? <p className="text-sm text-foreground/60">{t.dashboard.budgetHint}</p>
+          ? <p className="text-sm text-foreground/70">{t.dashboard.budgetHint}</p>
           : unlocked && selectedSen !== null ? <>
             <div className="flex flex-wrap items-baseline justify-between gap-x-3">
               <p className="libre-font text-2xl text-(--positive-tertiary)"><AnimatedMoney sen={selectedSen} /></p>
-              <p className="text-xs text-foreground/55">{t.dashboard.of(money(plannedSen))}</p>
+              <p className="text-xs text-foreground/70">{t.dashboard.of(money(plannedSen))}</p>
             </div>
             <BudgetBar plannedSen={plannedSen} selectedSen={selectedSen} className="mt-3" />
-            {remainingSen !== null && <p className={`mt-2 text-xs font-medium ${remainingSen < 0 ? "text-red-700" : "text-foreground/60"}`}>
+            {remainingSen !== null && <p className={`mt-2 text-xs font-medium ${remainingSen < 0 ? "text-red-700" : "text-foreground/70"}`}>
               <AnimatedMoney sen={Math.abs(remainingSen)} /> {remainingSen < 0 ? t.dashboard.over : t.dashboard.left}
             </p>}
           </> : <p className="libre-font text-2xl text-(--positive-tertiary)">{money(plannedSen)}</p>}
@@ -151,7 +154,7 @@ export default function DashboardPlan({ services }: { services: Named[] }) {
     </div>
 
     <Card title={t.dashboard.vendors} icon={<BsBookmark aria-hidden="true" className="size-3.5" />}
-      aside={details.services.length > 0 && <span className="text-xs font-medium text-foreground/55">{chosen}/{details.services.length}</span>}>
+      aside={details.services.length > 0 && <span className="text-xs font-medium text-foreground/70">{chosen}/{details.services.length}</span>}>
       {removedCount > 0 && <p role="status" className="mb-3 flex items-center gap-2 rounded-xl bg-(--secondary) px-3 py-2 text-xs">
         <FiAlertCircle aria-hidden="true" className="size-4 shrink-0" />
         <span className="flex-1">{t.dashboard.removed(removedCount)}</span>
@@ -170,9 +173,9 @@ export default function DashboardPlan({ services }: { services: Named[] }) {
                 <Icon className="size-4" />
               </span>
               <span className="min-w-0 flex-1">
-                <span className={`block text-sm font-medium ${pkg ? "text-(--positive-tertiary)" : "text-foreground/50"}`}>{serviceName(id)}</span>
+                <span className={`block text-sm font-medium ${pkg ? "text-(--positive-tertiary)" : "text-foreground/70"}`}>{serviceName(id)}</span>
                 <AnimatePresence mode="popLayout" initial={false}>
-                  <motion.span key={pkg?.packageId ?? (off ? `off-${off.packageId}` : "none")} className="block truncate text-xs text-foreground/55"
+                  <motion.span key={pkg?.packageId ?? (off ? `off-${off.packageId}` : "none")} className="block truncate text-xs text-foreground/70"
                     initial={reduceMotion ? false : { opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }}
                     exit={reduceMotion ? undefined : { opacity: 0, y: -4 }} transition={{ duration: 0.2 }}>
                     {pkg ? `${pkg.vendorName} · ${pkg.packageName}`
@@ -186,7 +189,7 @@ export default function DashboardPlan({ services }: { services: Named[] }) {
                 ? <Link href={`${ROUTES.match}?vendor=${pkg.vendorId}`} className="flex min-w-0 flex-1 items-center gap-3 hover:opacity-80">{row}</Link>
                 : <span className="flex min-w-0 flex-1 items-center gap-3">{row}</span>}
               <span className="shrink-0 text-right text-sm">
-                {pkg ? (pkg.costSen === null ? <span className="text-xs text-foreground/50" title={t.dashboard.addGuests}>—</span>
+                {pkg ? (pkg.costSen === null ? <span className="text-xs text-foreground/70" title={t.dashboard.addGuests}>—</span>
                   : <span className="font-medium text-(--positive-tertiary)">{money(pkg.costSen)}</span>)
                   : listed ? <button type="button" onClick={openShortlistPanel} title={t.dashboard.openShortlist}
                     className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-(--secondary) px-2.5 py-1 text-xs font-medium text-(--positive-tertiary) hover:bg-(--tertiary)">

@@ -23,7 +23,7 @@ export default function Pricing() {
       <h2 id="pricing-heading" className="libre-font text-4xl leading-tight sm:text-5xl lg:text-6xl">
         {p.title}
       </h2>
-      <p className="max-w-lg text-foreground/60">
+      <p className="max-w-lg text-foreground/70">
         {p.intro}
       </p>
       <div className="mt-8 grid w-full max-w-4xl grid-cols-1 gap-6 text-left md:grid-cols-2">
@@ -47,11 +47,11 @@ export default function Pricing() {
               <span className="text-4xl font-semibold tracking-tight">
                 {plan.price}
               </span>
-              <span className="text-sm font-normal text-foreground/60">
+              <span className="text-sm font-normal text-foreground/70">
                 {plan.featured ? p.plusPriceNote(PLANS.plus.durationYears) : p.freePriceNote}
               </span>
             </p>
-            <p className="mt-4 min-h-12 text-sm font-normal leading-6 text-foreground/65">
+            <p className="mt-4 min-h-12 text-sm font-normal leading-6 text-foreground/70">
               {plan.description}
             </p>
             <ul className="mt-7 space-y-4 border-t border-(--tertiary) pt-7">

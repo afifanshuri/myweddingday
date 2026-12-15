@@ -41,24 +41,24 @@ export default function SearchConfirmDialog({ open, onClose, onConfirm }: {
     <p className="text-sm leading-6 text-foreground/70">{c.text}</p>
     <dl className="mt-4 space-y-3 rounded-xl bg-(--secondary) p-4 text-sm">
       <div>
-        <dt className="text-foreground/60">{c.date}</dt>
+        <dt className="text-foreground/70">{c.date}</dt>
         <dd>{details.date
           ? new Date(`${details.date}T00:00:00`).toLocaleDateString(t.intl, { day: "numeric", month: "long", year: "numeric" })
           : c.notSet}</dd>
       </div>
       <div>
-        <dt className="text-foreground/60">{t.planner.ai.guests}</dt>
+        <dt className="text-foreground/70">{t.planner.ai.guests}</dt>
         <dd className="tabular-nums">{details.pax ? details.pax.toLocaleString(t.intl) : c.notSet}</dd>
       </div>
       <div>
-        <dt className="text-foreground/60">{c.locations}</dt>
+        <dt className="text-foreground/70">{c.locations}</dt>
         {/* An empty list means the names couldn't load; the search itself sends the ids, so it still works. */}
-        <dd className={`break-words ${locations?.length === 0 ? "text-foreground/60" : ""}`}>
+        <dd className={`break-words ${locations?.length === 0 ? "text-foreground/70" : ""}`}>
           {!locations ? t.common.loading : locations.length ? locations.join(", ") : c.locationsFailed}
         </dd>
       </div>
       <div>
-        <dt className="text-foreground/60">{c.services}</dt>
+        <dt className="text-foreground/70">{c.services}</dt>
         <dd>
           <ul className="space-y-0.5">
             {details.services.map((id) => <li key={id} className="flex flex-wrap justify-between gap-x-3">
@@ -71,7 +71,7 @@ export default function SearchConfirmDialog({ open, onClose, onConfirm }: {
         </dd>
       </div>
       {mustHaves.length > 0 && <div>
-        <dt className="text-foreground/60">{t.planner.mustHave}</dt>
+        <dt className="text-foreground/70">{t.planner.mustHave}</dt>
         <dd>
           <ul className="space-y-0.5">
             {mustHaves.map(({ id, items }) => <li key={id} className="break-words">

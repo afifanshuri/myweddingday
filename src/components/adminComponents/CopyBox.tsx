@@ -29,6 +29,6 @@ export default function CopyBox({ label, value, multiline = false }: { label: st
     {multiline
       ? <textarea id={id} ref={field} readOnly value={value} rows={Math.min(12, value.split("\n").length + 1)} className={`${className} whitespace-pre-wrap`} onFocus={(event) => event.target.select()} />
       : <input id={id} ref={field} readOnly value={value} className={`${className} font-mono text-xs`} onFocus={(event) => event.target.select()} />}
-    <p aria-live="polite" className="text-xs text-foreground/60">{copied === "failed" ? "Couldn't copy automatically. The text is selected: press Ctrl+C (or ⌘C)." : ""}</p>
+    <p aria-live="polite" className="text-xs text-foreground/70">{copied === "failed" ? "Couldn't copy automatically. The text is selected: press Ctrl+C (or ⌘C)." : ""}</p>
   </div>;
 }

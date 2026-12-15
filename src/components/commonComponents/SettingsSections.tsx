@@ -36,7 +36,7 @@ export function AccountSettings({ email, createdAt }: { email: string | null; cr
   const since = createdAt ? new Date(createdAt).toLocaleDateString(t.intl, { month: "long", year: "numeric" }) : null;
   return <SettingsCard title={t.settings.account} icon={<FiUser aria-hidden="true" />}>
     <p className="break-all text-base font-medium text-(--positive-tertiary)">{email ?? t.settings.unknown}</p>
-    {since && <p className="mt-0.5 text-sm text-foreground/60">{t.settings.memberSince(since)}</p>}
+    {since && <p className="mt-0.5 text-sm text-foreground/70">{t.settings.memberSince(since)}</p>}
   </SettingsCard>;
 }
 
@@ -49,13 +49,13 @@ export function PasswordSettings() {
 export function PlanSettings() {
   const { access, checking } = useAccountAccess();
   const t = useT();
-  if (checking) return <SettingsCard title={t.settings.plan} icon={<FiStar aria-hidden="true" />}><p className="text-sm text-foreground/50">{t.settings.checking}</p></SettingsCard>;
+  if (checking) return <SettingsCard title={t.settings.plan} icon={<FiStar aria-hidden="true" />}><p className="text-sm text-foreground/70">{t.settings.checking}</p></SettingsCard>;
   const admin = access.role === "admin";
   return <SettingsCard title={t.settings.plan} icon={<FiStar aria-hidden="true" />}>
     <div className="flex flex-wrap items-center justify-between gap-4">
       <div>
         <p className="text-base font-medium text-(--positive-tertiary)">{admin ? t.settings.admin : access.isPaid ? t.settings.plus : t.settings.free}</p>
-        <p className="mt-0.5 text-sm text-foreground/60">
+        <p className="mt-0.5 text-sm text-foreground/70">
           {admin ? t.settings.adminText
             : access.isPaid ? t.settings.plusText(access.paidUntil ? longDate(access.paidUntil, t.intl) : null)
             : t.settings.freeText}
@@ -106,7 +106,7 @@ export function DataSettings() {
   const t = useT();
   return <SettingsCard title={t.settings.data} icon={<FiDownload aria-hidden="true" />}>
     <div className="flex flex-wrap items-center justify-between gap-4">
-      <p className="text-sm text-foreground/60">{t.settings.dataText}</p>
+      <p className="text-sm text-foreground/70">{t.settings.dataText}</p>
       <a href="/api/account/export" download className="main-button main-button--secondary main-button--size-small inline-flex items-center gap-2">
         <FiDownload aria-hidden="true" /> {t.settings.download}
       </a>
@@ -143,9 +143,9 @@ export function DeleteAccountSettings() {
   }
 
   return <SettingsCard title={t.settings.deleteAccount} icon={<FiAlertTriangle aria-hidden="true" />} tone="danger">
-    {admin ? <p className="text-sm text-foreground/60">{t.settings.adminDelete}</p>
+    {admin ? <p className="text-sm text-foreground/70">{t.settings.adminDelete}</p>
       : !open ? <div className="flex flex-wrap items-center justify-between gap-4">
-        <p className="text-sm text-foreground/60">{t.settings.deleteText}</p>
+        <p className="text-sm text-foreground/70">{t.settings.deleteText}</p>
         <MainButton variant="danger" size="small" onClick={() => setOpen(true)}>{t.settings.deleteAccount}</MainButton>
       </div>
       : <form onSubmit={handleSubmit} className="max-w-sm space-y-4">

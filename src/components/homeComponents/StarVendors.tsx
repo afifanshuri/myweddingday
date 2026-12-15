@@ -26,10 +26,10 @@ export default function StarVendors() {
         >
           {t.landing.star.title}
         </h2>
-        <p className="mt-5 text-base leading-7 text-foreground/65">
+        <p className="mt-5 text-base leading-7 text-foreground/70">
           {t.landing.star.text}
         </p>
-        <p className="mt-3 text-xs text-foreground/50">
+        <p className="mt-3 text-xs text-foreground/70">
           {t.landing.star.note}
         </p>
       </div>
@@ -52,7 +52,7 @@ export default function StarVendors() {
                   <span className="absolute top-4 left-4 flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1.5 text-xs text-(--positive-tertiary)">
                     <BsStarFill aria-hidden="true" /> {t.landing.star.badge}
                   </span>
-                  <span className="absolute right-4 bottom-4 text-xs text-foreground/50">
+                  <span className="absolute right-4 bottom-4 text-xs text-foreground/70">
                     {t.landing.star.soon}
                   </span>
                 </div>
@@ -63,7 +63,7 @@ export default function StarVendors() {
                   <h3 className="libre-font text-xl text-(--positive-tertiary)">
                     {t.landing.star.discovery(category)}
                   </h3>
-                  <p className="mt-3 text-sm leading-6 text-foreground/65">
+                  <p className="mt-3 text-sm leading-6 text-foreground/70">
                     {description}
                   </p>
                 </div>

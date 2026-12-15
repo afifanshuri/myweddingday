@@ -289,7 +289,7 @@ export default function AdminVendorForm({ vendorId, submitToken }: { vendorId?: 
       <p className="libre-font text-lg text-(--positive-tertiary)">myweddingday.</p>
       <h1 className="libre-font text-3xl text-(--positive-tertiary)">{f.submittedTitle}</h1>
       <p role="status" className="text-sm text-foreground/70">{f.submittedText}</p>
-      <p className="text-xs text-foreground/50">{f.canClose}</p>
+      <p className="text-xs text-foreground/70">{f.canClose}</p>
     </main>;
   }
   if ((isEdit || isSubmit) && loaded?.key !== loadKey) {
@@ -313,7 +313,7 @@ export default function AdminVendorForm({ vendorId, submitToken }: { vendorId?: 
           <LanguageSwitch />
         </div>
         <h1 className="libre-font text-3xl text-(--positive-tertiary) sm:text-4xl">{link.editsSaved ? f.updateTitle : f.addTitle}</h1>
-        <p className="mt-3 text-sm font-normal text-foreground/60">{link.editsSaved ? f.updateIntro : f.addIntro(link.label)}
+        <p className="mt-3 text-sm font-normal text-foreground/70">{link.editsSaved ? f.updateIntro : f.addIntro(link.label)}
           {" "}{f.linkUntil(new Date(link.expiresAt).toLocaleDateString(t.intl, { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kuala_Lumpur" }))}</p>
         {link.fixNote && <div className="mt-5 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
           <p className="font-medium">{f.pleaseChange}</p>
@@ -323,7 +323,7 @@ export default function AdminVendorForm({ vendorId, submitToken }: { vendorId?: 
         <div>
           <p className="mb-3 text-xs font-semibold tracking-widest text-(--positive-tertiary) uppercase">Vendor administration</p>
           <h1 className="libre-font text-3xl text-(--positive-tertiary) sm:text-4xl">{isEdit ? "Edit vendor" : "Add a vendor"}</h1>
-          <p className="mt-3 text-sm font-normal text-foreground/60">{isEdit
+          <p className="mt-3 text-sm font-normal text-foreground/70">{isEdit
             ? "Change the vendor's details, packages and photos. Removing a package here deletes it when you save."
             : "Create a vendor profile and add the packages couples can explore."}</p>
         </div>
@@ -337,7 +337,7 @@ export default function AdminVendorForm({ vendorId, submitToken }: { vendorId?: 
             <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-(--secondary) text-(--positive-tertiary)">01</span>
             <div>
               <h2 id="vendor-details-heading" className="libre-font text-xl">{f.detailsHeading}</h2>
-              <p className="mt-1 text-xs font-normal text-foreground/60">{f.detailsHint}</p>
+              <p className="mt-1 text-xs font-normal text-foreground/70">{f.detailsHint}</p>
             </div>
           </div>
           <div>
@@ -390,7 +390,7 @@ export default function AdminVendorForm({ vendorId, submitToken }: { vendorId?: 
           </div>
           <div>
             <p className="mb-2 text-sm">{f.locations}</p>
-            <p className="mb-3 text-xs font-normal text-foreground/60">{f.locationsHint}</p>
+            <p className="mb-3 text-xs font-normal text-foreground/70">{f.locationsHint}</p>
             <div className="flex flex-wrap gap-2 text-xs">
               {locationList.map((l) => {
                 return (
@@ -434,7 +434,7 @@ export default function AdminVendorForm({ vendorId, submitToken }: { vendorId?: 
             endpoint={uploadEndpoint}
             help={f.photosHelp(MAX_VENDOR_IMAGES, UPLOAD_KINDS.vendorImage.maxBytes / 1024 / 1024)} />
           <div className="flex flex-col gap-4 border-t border-(--secondary) pt-5">
-            <p className="text-sm">{f.social} <span className="font-normal text-foreground/50">{f.optional}</span></p>
+            <p className="text-sm">{f.social} <span className="font-normal text-foreground/70">{f.optional}</span></p>
             <div className="grid grid-cols-1 gap-4">
               {(
                 [
@@ -498,14 +498,14 @@ export default function AdminVendorForm({ vendorId, submitToken }: { vendorId?: 
             <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-(--secondary) text-(--positive-tertiary)">02</span>
             <div className="min-w-0 flex-1">
               <h2 id="package-details-heading" className="libre-font text-xl">{f.packagesHeading}</h2>
-              <p className="mt-1 text-xs font-normal text-foreground/60">{f.packagesHint}</p>
+              <p className="mt-1 text-xs font-normal text-foreground/70">{f.packagesHint}</p>
             </div>
             <span className="rounded-full bg-(--secondary) px-3 py-1 text-xs">{packageListFromStore.length}</span>
           </div>
           {packageListFromStore.length === 0 && (
             <div className="rounded-2xl bg-(--background) px-5 py-8 text-center">
               <p className="text-sm text-(--positive-tertiary)">{f.noPackages}</p>
-              <p className="mt-2 text-xs font-normal text-foreground/60">{f.noPackagesHint}</p>
+              <p className="mt-2 text-xs font-normal text-foreground/70">{f.noPackagesHint}</p>
             </div>
           )}
           {packageListFromStore.map((p, index) => {
@@ -551,10 +551,10 @@ export default function AdminVendorForm({ vendorId, submitToken }: { vendorId?: 
         </section>
 
         <div className="flex flex-col gap-4 rounded-2xl border border-(--tertiary) bg-white p-5 sm:flex-row sm:items-center sm:justify-between lg:col-span-2">
-          <p className="text-sm font-normal text-foreground/60">{isSubmit ? f.checkBeforeSubmit : "Review the vendor details and packages before saving."}</p>
+          <p className="text-sm font-normal text-foreground/70">{isSubmit ? f.checkBeforeSubmit : "Review the vendor details and packages before saving."}</p>
           <div className="flex flex-col gap-3 sm:flex-row">
             {isEdit && <MainButton variant="danger" disabled={isSaving} className="w-full sm:w-auto" onClick={() => { setSaveError(null); setShowDelete(true); }}>Delete vendor</MainButton>}
-            <MainButton disabled={isSaving || saved} className="w-full px-7 py-3 text-sm text-(--positive-tertiary) disabled:opacity-50 sm:w-auto" onClick={() => { setNotice(null); handleSaveClick(); }}>
+            <MainButton disabled={isSaving || saved} className="w-full px-7 py-3 text-sm disabled:opacity-50 sm:w-auto" onClick={() => { setNotice(null); handleSaveClick(); }}>
               {saved ? "Vendor saved" : isSaving ? (isSubmit ? f.submitting : "Saving...") : isSubmit ? f.submit : isEdit ? "Save changes" : "Add Vendor"}
             </MainButton>
           </div>

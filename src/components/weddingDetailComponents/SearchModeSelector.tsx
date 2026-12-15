@@ -15,7 +15,7 @@ export default function SearchModeSelector({
   return (
     <fieldset>
       <legend className="libre-font text-2xl">{t.planner.mode.legend}</legend>
-      <p className="mt-2 text-sm font-normal text-foreground/60">
+      <p className="mt-2 text-sm font-normal text-foreground/70">
         {t.planner.mode.hint}
       </p>
       <div className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -41,7 +41,7 @@ export default function SearchModeSelector({
                   </span>
                 )}
               </span>
-              <span className="text-sm font-normal text-foreground/65">{description}</span>
+              <span className="text-sm font-normal text-foreground/70">{description}</span>
             </span>
           </label>
         ))}

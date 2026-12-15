@@ -90,7 +90,7 @@ export default function FileUploadField({ label, help, kind, max, items, onChang
   return (
     <div>
       <label htmlFor={id} className="mb-2 block text-sm">{label}</label>
-      <p id={`${id}-help`} className="mb-3 text-xs font-normal text-foreground/60">{help}</p>
+      <p id={`${id}-help`} className="mb-3 text-xs font-normal text-foreground/70">{help}</p>
       <input id={id} type="file" multiple={max > 1} accept={accept} disabled={items.length >= max}
         aria-describedby={`${id}-help ${id}-error`} aria-invalid={!!error}
         className="w-full cursor-pointer rounded-xl border border-dashed border-(--fourth) bg-(--background) text-sm disabled:cursor-not-allowed disabled:opacity-50"
@@ -109,7 +109,7 @@ export default function FileUploadField({ label, help, kind, max, items, onChang
               </span>}
             <div className="min-w-0 flex-1">
               <p className="truncate text-xs font-medium" title={item.name}>{item.name}</p>
-              <p className="text-xs text-foreground/60" aria-live="polite">
+              <p className="text-xs text-foreground/70" aria-live="polite">
                 {item.status === "uploading" ? u.uploading(Math.round(item.progress * 100))
                   : item.status === "error" ? <span className="text-red-700">{item.error ? t.errors[item.error] ?? item.error : u.failed}</span>
                     : <>{formatBytes(item.size)} · {item.path ? u.saved : u.uploaded}</>}
@@ -125,7 +125,7 @@ export default function FileUploadField({ label, help, kind, max, items, onChang
           </li>;
         })}
       </ul>}
-      <p className="mt-2 text-xs text-foreground/50">{u.count(items.length, max)}</p>
+      <p className="mt-2 text-xs text-foreground/70">{u.count(items.length, max)}</p>
     </div>
   );
 }

@@ -42,7 +42,7 @@ export default function AdminVendorList() {
     <div className="flex flex-wrap items-end justify-between gap-4">
       <div>
         <h1 className="libre-font text-3xl text-(--positive-tertiary)">Vendors</h1>
-        <p className="mt-2 text-sm text-foreground/65">Find a vendor to edit its details, packages and photos, or delete it.</p>
+        <p className="mt-2 text-sm text-foreground/70">Find a vendor to edit its details, packages and photos, or delete it.</p>
       </div>
       <MainButton href={ROUTES.adminNewVendor}>Add a vendor</MainButton>
     </div>
@@ -56,7 +56,7 @@ export default function AdminVendorList() {
         </button>;
       })}
     </nav>
-    {query.status === "pending" && <p className="mt-3 text-sm text-foreground/65">New listings wait here until you approve them. Customers don&apos;t see them until then. Open one to check it, edit it if needed, then approve or reject it.</p>}
+    {query.status === "pending" && <p className="mt-3 text-sm text-foreground/70">New listings wait here until you approve them. Customers don&apos;t see them until then. Open one to check it, edit it if needed, then approve or reject it.</p>}
     <form role="search" className="mt-6 flex flex-wrap items-end gap-3" onSubmit={(event) => {
       event.preventDefault();
       setQuery((current) => ({ ...current, q: draft.trim(), page: 1 }));
@@ -76,12 +76,12 @@ export default function AdminVendorList() {
     </form>
     {error && <p role="alert" className="mt-5 text-sm text-red-700">{error}</p>}
     {!data ? (error ? <p role="alert" className="py-8">Vendors could not be loaded.</p> : <LoadingScreen label="Loading vendors…" backdrop={false} />) : <>
-      <p className="mt-5 text-xs text-foreground/60" aria-live="polite">{data.total} vendor{data.total === 1 ? "" : "s"}{query.q && ` matching “${query.q}”`}</p>
+      <p className="mt-5 text-xs text-foreground/70" aria-live="polite">{data.total} vendor{data.total === 1 ? "" : "s"}{query.q && ` matching “${query.q}”`}</p>
       <ul className="mt-2 divide-y divide-(--tertiary) overflow-hidden rounded-xl border border-(--tertiary) bg-white">
         {data.vendors.map((vendor) => <li key={vendor.id} className="flex flex-wrap items-center justify-between gap-4 p-5">
           <div className="min-w-0">
             <p className="flex flex-wrap items-center gap-2 break-words font-medium">{vendor.vendorName} <VendorStatusBadge status={vendor.status} /></p>
-            <p className="mt-1 text-xs text-foreground/60">{vendor.serviceName} · {vendor.packageCount} package{vendor.packageCount === 1 ? "" : "s"} · {vendor.locationCount} location{vendor.locationCount === 1 ? "" : "s"} · Added {new Date(vendor.createdAt).toLocaleDateString("en-MY")}</p>
+            <p className="mt-1 text-xs text-foreground/70">{vendor.serviceName} · {vendor.packageCount} package{vendor.packageCount === 1 ? "" : "s"} · {vendor.locationCount} location{vendor.locationCount === 1 ? "" : "s"} · Added {new Date(vendor.createdAt).toLocaleDateString("en-MY")}</p>
           </div>
           <MainButton href={adminVendorRoute(vendor.id)} size="small" variant="secondary" aria-label={`${vendor.status === "pending" ? "Review" : "Edit"} ${vendor.vendorName}`}>{vendor.status === "pending" ? "Review" : "Edit"}</MainButton>
         </li>)}

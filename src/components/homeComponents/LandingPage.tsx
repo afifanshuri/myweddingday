@@ -47,18 +47,22 @@ export default function LandingPage() {
           className="relative z-10 flex flex-col xl:w-1/2 items-center mx-auto text-center text-white"
         >
           <h1 className="libre-font text-[clamp(1.5rem,7vw,2.25rem)] xl:text-[54px] leading-tight mb-8 font-light tracking-tighter">
-            <span className="inline-flex items-center gap-2 whitespace-nowrap">
-              {t.landing.heroBefore} <RotatingService />
+            {/* Screen readers get one plain sentence; the rotating words are visual only (WCAG 1.3.1). */}
+            <span className="sr-only">{`${t.landing.heroBefore} ${t.landing.heroService} ${t.landing.heroAfter}`}</span>
+            <span aria-hidden="true">
+              <span className="inline-flex items-center gap-2 whitespace-nowrap">
+                {t.landing.heroBefore} <RotatingService />
+              </span>
+              <span className="block">{t.landing.heroAfter}</span>
             </span>
-            <span className="block">{t.landing.heroAfter}</span>
           </h1>
-          <p className="text-[20px] w-3/4 leading-7 mb-8 opacity-50 font-light tracking-tight">
+          <p className="text-[20px] w-3/4 leading-7 mb-8 font-light tracking-tight">
             {t.landing.heroText}
           </p>
-          <div className="flex flex-row gap-2 mb-2 opacity-50 hover:opacity-100 text-black">
+          <div className="flex flex-row gap-2 mb-2">
             <MainButton href={ROUTES.login}>{t.landing.startPlanning}</MainButton>
           </div>
-          <p className="opacity-50">{t.landing.heroMeta}</p>
+          <p>{t.landing.heroMeta}</p>
         </motion.div>
       </div>
       <StarVendors />

@@ -31,23 +31,23 @@ export default function CustomDialog({
   const t = useT();
   const titleId = useId();
   const cancelButton = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
   // Read by the Escape handler without re-running the effect (which would move focus again).
   const closeRef = useRef({ onClose, busy });
   useEffect(() => { closeRef.current = { onClose, busy }; });
 
-  // While open: Escape closes, the page behind doesn't scroll, and focus moves to Cancel (and back after).
+  // Native modal: the browser keeps focus inside and makes the page behind inert (WCAG 2.1.2, 2.4.11).
+  // Escape fires "cancel" (handled below); the page behind doesn't scroll; focus goes to Cancel and back after.
   useEffect(() => {
-    if (!open) return;
+    const dialog = dialogRef.current;
+    if (!open || !dialog) return;
     const previous = document.activeElement as HTMLElement | null;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && !closeRef.current.busy) closeRef.current.onClose();
-    };
-    document.addEventListener("keydown", onKey);
+    dialog.showModal();
     const overflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     cancelButton.current?.focus();
     return () => {
-      document.removeEventListener("keydown", onKey);
+      dialog.close();
       document.body.style.overflow = overflow;
       previous?.focus();
     };
@@ -56,18 +56,16 @@ export default function CustomDialog({
   if (!open) return null;
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
-      onClick={() => { if (!busy) onClose(); }}
+    <dialog
+      ref={dialogRef}
+      aria-labelledby={titleId}
+      aria-busy={busy}
+      className="m-auto max-h-[calc(100%-2rem)] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-xl bg-white p-0 shadow-xl backdrop:bg-black/50"
+      onCancel={(e) => { e.preventDefault(); if (!closeRef.current.busy) closeRef.current.onClose(); }}
+      // A click on the dialog element itself (not its content) is a click on the backdrop.
+      onClick={(e) => { if (e.target === e.currentTarget && !busy) onClose(); }}
     >
-      <div
-        className="max-h-full w-full max-w-md overflow-y-auto rounded-xl bg-white p-5 shadow-xl sm:p-6"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={titleId}
-        aria-busy={busy}
-        onClick={(e) => e.stopPropagation()}
-      >
+      <div className="p-5 sm:p-6">
         <div className="mb-4 flex items-start justify-between gap-3">
           <h2 id={titleId} className="text-xl font-semibold">{title}</h2>
           <MainButton variant="ghost" size="icon" disabled={busy} onClick={onClose}
@@ -104,6 +102,6 @@ export default function CustomDialog({
           </MainButton>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }

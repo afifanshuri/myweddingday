@@ -50,7 +50,7 @@ export default function SettingsPanel({ email, createdAt }: { email: string | nu
               <Icon aria-hidden="true" className="size-5 shrink-0" />
               <span className="min-w-0 flex-1">
                 <span className="block text-sm font-medium">{titles[section]}</span>
-                <span className="block text-xs text-foreground/55">{s.hints[section]}</span>
+                <span className="block text-xs text-foreground/70">{s.hints[section]}</span>
               </span>
               <FiChevronRight aria-hidden="true" className="size-4 shrink-0 text-foreground/35 md:hidden" />
             </a>

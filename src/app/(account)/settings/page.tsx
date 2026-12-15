@@ -5,6 +5,11 @@ import { ROUTES } from "@/config/routes";
 import LoadingScreen from "@/components/commonComponents/LoadingScreen";
 import { SettingsTitle } from "@/components/commonComponents/SettingsSections";
 import SettingsPanel from "@/components/commonComponents/SettingsPanel";
+import type { Metadata } from "next";
+import en from "@/i18n/messages/en";
+
+export const metadata: Metadata = { title: en.titles.settings };
+
 
 // Signed-in only, so there is no signed-out shell to validate as an instant navigation (see the account layout).
 export const instant = false;

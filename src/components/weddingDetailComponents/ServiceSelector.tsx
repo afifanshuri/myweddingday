@@ -75,7 +75,7 @@ export const ServiceSelector = ({
       <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
         <p
           id={descriptionId}
-          className="text-sm font-normal text-foreground/60"
+          className="text-sm font-normal text-foreground/70"
         >
           {t.planner.servicesHint}
         </p>

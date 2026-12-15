@@ -77,7 +77,7 @@ export default function ShortlistSection({ owner }: { owner: string }) {
               className="flex h-full min-h-56 flex-col justify-between gap-4 rounded-lg border border-dashed border-(--tertiary) bg-(--background) p-4 text-sm">
               <div>
                 <p className="font-medium text-amber-800">{t.shortlist.unavailableTitle}</p>
-                <p className="mt-2 leading-6 text-foreground/65">{t.shortlist.unavailableText}</p>
+                <p className="mt-2 leading-6 text-foreground/70">{t.shortlist.unavailableText}</p>
               </div>
               <MainButton size="small" variant="secondary" className="self-start" onClick={() => removeFromShortlist([entry.vendorId])}>
                 {t.shortlist.removeUnavailable}
@@ -86,7 +86,7 @@ export default function ShortlistSection({ owner }: { owner: string }) {
           ];
           return <section key={serviceId} aria-labelledby={`shortlist-service-${serviceId}`}>
             <h3 id={`shortlist-service-${serviceId}`} className="text-sm font-semibold text-(--positive-tertiary)">
-              {nameOf(serviceId)} <span className="font-normal text-foreground/60">({entries.length})</span>
+              {nameOf(serviceId)} <span className="font-normal text-foreground/70">({entries.length})</span>
             </h3>
             {/* More than two vendors for a service slide sideways instead of stacking up. */}
             {cards.length > 2
