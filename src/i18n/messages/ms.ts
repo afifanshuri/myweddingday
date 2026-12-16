@@ -18,6 +18,8 @@ const ms: Messages = {
     close: "Tutup",
     saving: "Menyimpan...",
     loading: "Memuatkan…",
+    support: "Perlukan bantuan? E-mel kami:",
+    supportPayment: "Soalan tentang bayaran? E-mel kami:",
     checkingAccess: "Menyemak akses akaun…",
     signIn: "Log masuk",
     signInToContinue: "Log masuk untuk teruskan.",
@@ -675,6 +677,7 @@ const ms: Messages = {
   },
   // Ready for TASK-104: page titles are English until the server knows the language.
   titles: {
+    tagline: "Vendor perkahwinan ikut bajet anda",
     home: "myweddingday · Vendor perkahwinan ikut bajet anda",
     signIn: "Log masuk",
     createAccount: "Cipta akaun",

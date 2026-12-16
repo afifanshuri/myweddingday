@@ -1,3 +1,4 @@
+import { SupportContact } from "@/components/commonComponents/SupportContact";
 import MainButton from "@/components/commonComponents/MainButton";
 import { Suspense } from "react";
 import { requirePageAccess } from "@/services/others/pageAccessService";
@@ -44,6 +45,7 @@ async function PaymentContent({ searchParams }: Props) {
         <p className="mt-6 font-normal text-foreground/70">
           Payment checkout is coming soon.
         </p>
+        <div className="mt-4"><SupportContact topic="payment" inline /></div>
         <MainButton
           href={back}
           className="mt-8"

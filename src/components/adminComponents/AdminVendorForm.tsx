@@ -7,6 +7,7 @@ import { LocationType } from "@/types/dataTypes";
 import { useEffect, useRef, useState } from "react";
 import { useAdminStore } from "@/store/adminStore";
 import { useServiceStore } from "@/store/serviceStore";
+import { SupportContact } from "@/components/commonComponents/SupportContact";
 import MainButton from "@/components/commonComponents/MainButton";
 import { APIGetLocationsAll } from "@/services/api/locations";
 import { APICreateVendorWithPackages } from "@/services/api/vendors";
@@ -290,6 +291,7 @@ export default function AdminVendorForm({ vendorId, submitToken }: { vendorId?: 
       <h1 className="libre-font text-3xl text-(--positive-tertiary)">{f.submittedTitle}</h1>
       <p role="status" className="text-sm text-foreground/70">{f.submittedText}</p>
       <p className="text-xs text-foreground/70">{f.canClose}</p>
+      <SupportContact inline />
     </main>;
   }
   if ((isEdit || isSubmit) && loaded?.key !== loadKey) {
@@ -300,6 +302,7 @@ export default function AdminVendorForm({ vendorId, submitToken }: { vendorId?: 
       {isSubmit && <LanguageSwitch className="self-end" />}
       {isSubmit && <h1 className="libre-font text-2xl text-(--positive-tertiary)">{f.cantUse}</h1>}
       <p role="alert">{t.errors[loaded.error] ?? loaded.error}</p>
+      {isSubmit && <SupportContact inline />}
       {!isSubmit && <MainButton className="mt-4" size="small" variant="secondary" href={ROUTES.admin}>Back to vendors</MainButton>}
     </main>;
   }

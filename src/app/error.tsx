@@ -1,4 +1,5 @@
 "use client";
+import { SupportContact } from "@/components/commonComponents/SupportContact";
 import MainButton from "@/components/commonComponents/MainButton";
 
 export default function ErrorPage({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
@@ -6,5 +7,6 @@ export default function ErrorPage({ reset }: { error: Error & { digest?: string 
     <h1 className="libre-font text-2xl">Unable to load this page</h1>
     <p>Please try again. Your saved wedding plan has not been cleared.</p>
     <MainButton onClick={reset}>Try again</MainButton>
+    <SupportContact inline />
   </main>;
 }

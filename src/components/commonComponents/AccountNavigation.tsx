@@ -50,7 +50,10 @@ export default function AccountNavigation({ children, tone = "default" }: { chil
     return () => { document.removeEventListener("keydown", onKey); document.removeEventListener("mousedown", onClick); };
   }, [menuOpen]);
 
-  if (checking || !access.userId) return null;
+  const background = tone === "header" ? "bg-(--positive)" : "border-b border-(--tertiary) bg-(--background)";
+  // Hold the bar's height while the account is checked, so the page doesn't drop 68 px when it appears (CLS, REQ-98).
+  if (checking) return <div aria-hidden="true" className={`min-h-17 ${background}`} />;
+  if (!access.userId) return null;
   // Admins don't plan weddings, so they have no dashboard or shortlist.
   const customer = access.role !== "admin";
   const home = customer ? ROUTES.dashboard : ROUTES.admin;
@@ -72,7 +75,7 @@ export default function AccountNavigation({ children, tone = "default" }: { chil
     <FiSettings aria-hidden="true" />{t.nav.settings}
   </MainButton>;
 
-  return <><nav ref={bar} aria-label={t.nav.ariaLabel} className={`relative z-40 flex items-center gap-3 px-4 py-3 text-(--positive-tertiary) sm:px-5 ${tone === "header" ? "bg-(--positive)" : "border-b border-(--tertiary) bg-(--background)"}`}>
+  return <><nav ref={bar} aria-label={t.nav.ariaLabel} className={`relative z-40 flex min-h-17 items-center gap-3 px-4 py-3 text-(--positive-tertiary) sm:px-5 ${background}`}>
     {/* Brand: back to the start (the logo is a second, mouse-only way in; the name is the link that's announced). */}
     <div className="flex min-w-0 items-center gap-2">
       <Link href={home} tabIndex={-1} aria-hidden="true" className="shrink-0">

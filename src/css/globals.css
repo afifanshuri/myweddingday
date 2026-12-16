@@ -125,3 +125,6 @@ input {
     animation-duration: 6s;
   }
 }
+
+/* Admin pages, and pages with their own support line (SupportContact inline), hide the site footer (TASK-59). */
+body:has([data-no-footer]) .site-footer { display: none; }

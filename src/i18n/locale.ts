@@ -24,6 +24,8 @@ const getLocale = () => (current ??= readLocale());
 
 function subscribe(notify: () => void) {
   listeners.add(notify);
+  // The server renders lang="en"; match it to the saved language on load too, not only on a switch (WCAG 3.1.1, REQ-102).
+  document.documentElement.lang = getLocale();
   // Another tab changed the language.
   const onStorage = (event: StorageEvent) => {
     if (event.key !== STORAGE_KEY) return;

@@ -25,7 +25,10 @@ export default function MatchLayout({
           <PlanGate>
             {children}
             <div className="flex flex-col xl:flex-row">
-              <div className="w-full min-w-0 flex-1">{vendors}</div>
+              {/* Below xl the budget panel sits under the list. Keeping the list at least a screen tall (svh: it doesn't change
+                  as the phone's address bar hides) means the panel starts off screen, so it doesn't jump into view as the list
+                  loads, errors or comes back empty (CLS, REQ-98). */}
+              <div className="min-h-svh w-full min-w-0 flex-1 xl:min-h-0">{vendors}</div>
               <div className="w-full min-w-0 xl:sticky xl:top-6 xl:w-80 xl:shrink-0 xl:self-start">{budget}</div>
             </div>
           </PlanGate>

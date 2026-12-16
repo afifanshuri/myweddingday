@@ -20,6 +20,8 @@ const en = {
     close: "Close",
     saving: "Saving...",
     loading: "Loading…",
+    support: "Need help? Email us:",
+    supportPayment: "Payment question? Email us:",
     checkingAccess: "Checking account access…",
     signIn: "Sign in",
     signInToContinue: "Sign in to continue.",
@@ -719,6 +721,7 @@ const en = {
   },
   /** Browser-tab titles; the root layout adds " · myweddingday" to each, except home. */
   titles: {
+    tagline: "Wedding vendors that fit your budget",
     home: "myweddingday · Wedding vendors that fit your budget",
     signIn: "Sign in",
     createAccount: "Create account",
