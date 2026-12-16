@@ -58,7 +58,7 @@ export default function AccountNavigation({ children, tone = "default" }: { chil
 
   // The same places, as buttons in the bar or rows in the phone menu.
   const places = (row: boolean) => <>
-    {customer && <MainButton href={ROUTES.dashboard} variant="ghost" size="small" aria-current={page(ROUTES.dashboard)}
+    {customer && <MainButton href={ROUTES.dashboard} variant="ghost" size="small" linkSpinner={false} aria-current={page(ROUTES.dashboard)}
       className={row ? menuRow : current} onClick={row ? closeMenu : undefined}>
       <FiGrid aria-hidden="true" />{t.nav.dashboard}
     </MainButton>}
@@ -67,7 +67,7 @@ export default function AccountNavigation({ children, tone = "default" }: { chil
       <BsBookmark aria-hidden="true" />{t.nav.shortlist}
     </MainButton>}
   </>;
-  const settings = (row: boolean) => <MainButton href={ROUTES.settings} variant="ghost" size="small" aria-current={page(ROUTES.settings)}
+  const settings = (row: boolean) => <MainButton href={ROUTES.settings} variant="ghost" size="small" linkSpinner={false} aria-current={page(ROUTES.settings)}
     className={row ? menuRow : current} onClick={row ? closeMenu : undefined}>
     <FiSettings aria-hidden="true" />{t.nav.settings}
   </MainButton>;

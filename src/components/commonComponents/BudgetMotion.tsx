@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { animate, motion, useMotionValue, useReducedMotion, useTransform } from "motion/react";
+import { useT } from "@/i18n";
 
 const currency = new Intl.NumberFormat("en-MY", { style: "currency", currency: "MYR" });
 export const money = (sen: number) => currency.format(sen / 100);
@@ -27,11 +28,12 @@ export function AnimatedMoney({ sen, className = "" }: { sen: number; className?
 /** Selected packages as a share of the planned budget. Grows when a package is chosen and turns red when over budget. */
 export function BudgetBar({ plannedSen, selectedSen, className = "" }: { plannedSen: number; selectedSen: number; className?: string }) {
   const reduce = useReducedMotion();
+  const t = useT();
   const share = plannedSen > 0 ? Math.min(1, selectedSen / plannedSen) : 0;
   const over = selectedSen > plannedSen;
-  return <div role="progressbar" aria-label="Selected packages as a share of planned budget"
+  return <div role="progressbar" aria-label={t.budget.barLabel}
     aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(share * 100)}
-    aria-valuetext={over ? `Over budget by ${money(selectedSen - plannedSen)}` : `${Math.round(share * 100)}% of planned budget`}
+    aria-valuetext={over ? t.budget.barOver(money(selectedSen - plannedSen)) : t.budget.barShare(Math.round(share * 100))}
     className={`h-2 w-full overflow-hidden rounded-full bg-(--secondary) ${className}`}>
     <motion.div className={`h-full origin-left rounded-full ${over ? "bg-red-600" : "bg-(--positive-tertiary)"}`}
       initial={false} animate={{ scaleX: share }} style={{ width: "100%" }}

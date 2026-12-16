@@ -19,6 +19,9 @@ type ButtonAppearance = {
   /** Work started by this button is under way: shows a spinner, says "Loading…" to screen readers once and ignores
    * presses. It stays focusable (aria-disabled, not disabled), so keyboard focus doesn't drop to the page. */
   pending?: boolean;
+  /** Links only: show the spinner while the next page loads. Off for menu links, where the page itself should open
+   * at once and a spinner only reads as slow (REQ-90). */
+  linkSpinner?: boolean;
 };
 
 type MainButtonProps = ButtonAppearance & (
@@ -41,13 +44,13 @@ function LinkPending() {
 }
 
 export default function MainButton(props: MainButtonProps) {
-  const { variant = "primary", size = "regular", pending = false, className = "", ...elementProps } = props;
+  const { variant = "primary", size = "regular", pending = false, linkSpinner = true, className = "", ...elementProps } = props;
   const classes = `main-button main-button--${variant} main-button--size-${size} ${className}`;
 
   if (elementProps.href !== undefined) {
     const { children, ...linkProps } = elementProps;
     return <Link {...linkProps} aria-busy={pending || undefined} className={classes}>
-      {children}{pending ? <Spinner /> : <LinkPending />}
+      {children}{pending ? <Spinner /> : linkSpinner && <LinkPending />}
     </Link>;
   }
 

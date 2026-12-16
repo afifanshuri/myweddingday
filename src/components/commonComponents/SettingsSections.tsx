@@ -2,7 +2,7 @@
 
 import { isCaptchaError, useCaptcha } from "@/components/authComponents/useCaptcha";
 import Link from "next/link";
-import { useState, type FormEvent, type ReactNode } from "react";
+import { Suspense, use, useState, type FormEvent, type ReactNode } from "react";
 import { FiAlertTriangle, FiArrowRight, FiDownload, FiKey, FiLogOut, FiMonitor, FiStar, FiUser } from "react-icons/fi";
 import MainButton from "./MainButton";
 import { useAccountAccess } from "./AccountAccessProvider";
@@ -30,14 +30,30 @@ export function SettingsTitle() {
   return <h1 className="libre-font pb-2 text-2xl text-(--positive-tertiary) sm:text-3xl">{t.settings.title}</h1>;
 }
 
-/** The signed-in email, and when the account was made. */
-export function AccountSettings({ email, createdAt }: { email: string | null; createdAt: string | null }) {
+export type AccountDetails = { email: string | null; createdAt: string | null };
+
+/** The signed-in email, and when the account was made. The card shows at once; the details stream in from the server. */
+export function AccountSettings({ account }: { account: Promise<AccountDetails> }) {
   const t = useT();
-  const since = createdAt ? new Date(createdAt).toLocaleDateString(t.intl, { month: "long", year: "numeric" }) : null;
   return <SettingsCard title={t.settings.account} icon={<FiUser aria-hidden="true" />}>
+    {/* Placeholder lines the size of the real ones, so nothing moves when they arrive (CLS). */}
+    <Suspense fallback={<div aria-hidden="true" className="space-y-1.5 pt-0.5">
+      <div className="h-5 w-56 max-w-full animate-pulse rounded bg-(--secondary) motion-reduce:animate-none" />
+      <div className="h-4 w-36 animate-pulse rounded bg-(--secondary) motion-reduce:animate-none" />
+    </div>}>
+      <AccountDetailsText account={account} />
+    </Suspense>
+  </SettingsCard>;
+}
+
+function AccountDetailsText({ account }: { account: Promise<AccountDetails> }) {
+  const t = useT();
+  const { email, createdAt } = use(account);
+  const since = createdAt ? new Date(createdAt).toLocaleDateString(t.intl, { month: "long", year: "numeric" }) : null;
+  return <>
     <p className="break-all text-base font-medium text-(--positive-tertiary)">{email ?? t.settings.unknown}</p>
     {since && <p className="mt-0.5 text-sm text-foreground/70">{t.settings.memberSince(since)}</p>}
-  </SettingsCard>;
+  </>;
 }
 
 export function PasswordSettings() {

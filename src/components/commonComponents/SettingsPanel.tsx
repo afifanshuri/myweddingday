@@ -5,7 +5,7 @@ import { FiAlertTriangle, FiArrowLeft, FiChevronRight, FiDownload, FiKey, FiMoni
 import type { IconType } from "react-icons";
 import { useT } from "@/i18n";
 import { ROUTES } from "@/config/routes";
-import { AccountSettings, DataSettings, DeleteAccountSettings, PasswordSettings, PlanSettings, SessionSettings } from "./SettingsSections";
+import { type AccountDetails, AccountSettings, DataSettings, DeleteAccountSettings, PasswordSettings, PlanSettings, SessionSettings } from "./SettingsSections";
 
 const SECTIONS = ["account", "plan", "password", "sessions", "data", "delete"] as const;
 type Section = (typeof SECTIONS)[number];
@@ -16,7 +16,7 @@ const ICONS: Record<Section, IconType> = { account: FiUser, plan: FiStar, passwo
  * (?section=…), changed with the browser's own history so Back works and nothing reloads. Phones show the list, or
  * one section with a way back to the list.
  */
-export default function SettingsPanel({ email, createdAt }: { email: string | null; createdAt: string | null }) {
+export default function SettingsPanel({ account }: { account: Promise<AccountDetails> }) {
   const t = useT();
   const s = t.settings;
   const param = useSearchParams().get("section");
@@ -27,7 +27,7 @@ export default function SettingsPanel({ email, createdAt }: { email: string | nu
 
   const titles: Record<Section, string> = { account: s.account, plan: s.plan, password: s.password, sessions: s.sessions, data: s.data, delete: s.deleteAccount };
   const content: Record<Section, React.ReactNode> = {
-    account: <AccountSettings email={email} createdAt={createdAt} />,
+    account: <AccountSettings account={account} />,
     plan: <PlanSettings />,
     password: <PasswordSettings />,
     sessions: <SessionSettings />,
