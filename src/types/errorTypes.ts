@@ -1,5 +1,5 @@
 type WeddingFormErrors = {
-  coupleName?: string;
+  /** Only a month or only a year was chosen. */
   date?: string;
   pax?: string;
   locations?: string;

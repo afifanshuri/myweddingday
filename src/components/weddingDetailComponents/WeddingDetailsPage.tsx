@@ -4,7 +4,9 @@ import { usePreferenceStore } from "@/store/preferenceStore";
 import CustomInput from "@/components/commonComponents/CustomInput";
 import MainButton from "@/components/commonComponents/MainButton";
 import { ServiceSelector } from "@/components/weddingDetailComponents/ServiceSelector";
-import { validateWeddingDetails } from "@/services/others/fieldValidationService";
+import { needsGuestCount, validateWeddingDetails } from "@/services/others/fieldValidationService";
+import { weddingDateMode, type WeddingDateMode } from "@/services/others/weddingDate";
+import { SERVICE_ID } from "@/config/serviceCriteria";
 import {
   LocationType,
   ServiceType,
@@ -22,12 +24,15 @@ import { useT } from "@/i18n";
 
 /** Form fields in screen order, with the element to focus when that field has an error. */
 const FIELD_ORDER: [keyof WeddingFormErrors, string][] = [
-  ["coupleName", "#wedding-couple"],
-  ["date", "#wedding-date"],
-  ["pax", "#wedding-guests"],
-  ["locations", "#wedding-locations button"],
   ["services", "#serviceDetails button"],
+  ["locations", "#wedding-locations button"],
+  ["pax", "#wedding-guests"],
+  ["date", "#wedding-month"],
 ];
+const MAX_PAX_DIGITS = String(WEDDING_PLAN.maxPax).length;
+const DATE_MODES: WeddingDateMode[] = ["none", "exact", "month"];
+const MONTHS = Array.from({ length: 12 }, (_, index) => String(index + 1).padStart(2, "0"));
+const selectClass = "min-h-11 w-full rounded-lg border bg-white px-2 aria-invalid:border-red-500 border-(--positive-secondary)";
 
 export default function WeddingDetailsPage({
   latestLocations,
@@ -48,36 +53,68 @@ export default function WeddingDetailsPage({
     addAllServices(latestServices);
     syncServiceNames(latestServices);
   }, [addAllServices, latestServices, syncServiceNames]);
-  const weddingDetailsFromStore = usePreferenceStore(
-    (state) => state.weddingDetails,
-  );
+  const details = usePreferenceStore((state) => state.weddingDetails);
+  const updateWeddingDetails = usePreferenceStore((state) => state.updateWeddingDetails);
 
-  const updateWeddingDetails = usePreferenceStore(
-    (state) => state.updateWeddingDetails,
-  );
+  const clearError = (field: keyof WeddingFormErrors) => setErrors((prev) => {
+    const next = { ...prev };
+    delete next[field];
+    return next;
+  });
 
-  const validateFields = (details: WeddingDetailType) => {
-    const nextErrors: WeddingFormErrors = validateWeddingDetails(details, t.planner.errors);
+  // Wedding date: the radio follows the saved value until the user picks one (choosing "Exact date" saves nothing yet).
+  const [chosenMode, setChosenMode] = useState<WeddingDateMode | null>(null);
+  const dateMode = chosenMode ?? weddingDateMode(details.date);
+  // Month and year picked so far; a half-chosen pair isn't saved, so it lives here.
+  const savedMonth = weddingDateMode(details.date) === "none" ? "" : details.date!.slice(0, 7);
+  const [picked, setPicked] = useState<{ month: string; year: string } | null>(null);
+  const monthYear = picked ?? { year: savedMonth.slice(0, 4), month: savedMonth.slice(5, 7) };
+  const [thisYear] = useState(() => new Date().getFullYear());
+  const years = [...new Set([...Array.from({ length: 6 }, (_, index) => String(thisYear + index)), monthYear.year].filter(Boolean))].sort();
+  const monthName = (month: string) => new Date(2000, Number(month) - 1, 1).toLocaleDateString(t.intl, { month: "long" });
+
+  const chooseDateMode = (mode: WeddingDateMode) => {
+    clearError("date");
+    setChosenMode(mode);
+    if (mode === "none") { setPicked({ month: "", year: "" }); updateWeddingDetails({ date: null }); }
+    // Month to exact starts empty; exact to month keeps the month and year.
+    if (mode === "exact" && dateMode !== "exact") { setPicked(monthYear); updateWeddingDetails({ date: null }); }
+    if (mode === "month") updateWeddingDetails({ date: monthYear.month && monthYear.year ? `${monthYear.year}-${monthYear.month}` : null });
+  };
+  const pickMonthYear = (part: "month" | "year", value: string) => {
+    clearError("date");
+    const next = { ...monthYear, [part]: value };
+    setPicked(next);
+    updateWeddingDetails({ date: next.month && next.year ? `${next.year}-${next.month}` : null });
+  };
+
+  const showGuests = needsGuestCount(details.services);
+
+  const validateFields = (current: WeddingDetailType) => {
+    const nextErrors: WeddingFormErrors = validateWeddingDetails(current, t.planner.errors);
+    if (dateMode === "month" && !monthYear.month !== !monthYear.year) nextErrors.date = t.planner.errors.monthYear;
     setErrors(nextErrors);
     return nextErrors;
   };
 
   const toggleSelectLocation = (id: number) => {
-    const newLocationlist = weddingDetailsFromStore.locations.includes(id)
-      ? weddingDetailsFromStore.locations.filter((l) => l != id)
-      : [...weddingDetailsFromStore.locations, id];
+    const newLocationlist = details.locations.includes(id)
+      ? details.locations.filter((l) => l != id)
+      : [...details.locations, id];
     updateWeddingDetails({ locations: newLocationlist });
   };
 
   function onSubmit() {
-    const nextErrors = validateFields({ ...weddingDetailsFromStore });
+    const nextErrors = validateFields({ ...details });
     if (Object.keys(nextErrors).length === 0) {
-      startNavigation(() => router.push(serviceCriteriaRoute(weddingDetailsFromStore.services[0])));
+      startNavigation(() => router.push(serviceCriteriaRoute(details.services[0])));
       return;
     }
     // Take the user to the first problem; the field's error is read out with it (WCAG 3.3.1).
     const first = FIELD_ORDER.find(([field]) => nextErrors[field]);
-    if (first) document.querySelector<HTMLElement>(first[1])?.focus();
+    // A half-chosen date: focus whichever of month or year is still missing (REQ-107).
+    const selector = first?.[0] === "date" && monthYear.month ? "#wedding-year" : first?.[1];
+    if (selector) document.querySelector<HTMLElement>(selector)?.focus();
   }
 
   function onGoBack() {
@@ -90,128 +127,115 @@ export default function WeddingDetailsPage({
       {PLANS.aiSearchEnabled && <SearchModeSelector value={searchMode} onChange={setSearchMode} />}
 
       <p className="mb-4 font-light text-foreground/70">{t.planner.start}</p>
+      <ServiceSelector
+        servicesList={latestServices}
+        errors={errors}
+        onFieldChange={() => clearError("services")}
+      />
       <div className="rounded-2xl border border-(--tertiary) bg-white p-5 sm:p-8">
         <p className="mb-4 libre-font xl:text-[20px]">
           {t.planner.detailsHeading}
         </p>
         <div className="flex flex-col gap-8">
+          <div>
+            <p id="wedding-locations-label">{t.planner.locations}</p>
+            <p id="wedding-locations-hint" className="text-sm text-foreground/70">{t.planner.locationsHint}</p>
+            <div id="wedding-locations" role="group" aria-labelledby="wedding-locations-label"
+              aria-describedby={`wedding-locations-hint${errors.locations ? " wedding-locations-error" : ""}`} className="mt-2 flex flex-wrap gap-2 text-xs">
+              {latestLocations.map((l) => (
+                <MainButton variant="choice" size="small" type="button" key={l.id}
+                  aria-pressed={details.locations.includes(l.id)}
+                  onClick={() => { toggleSelectLocation(l.id); clearError("locations"); }}>
+                  {l.locationName}
+                </MainButton>
+              ))}
+            </div>
+            {errors.locations && <p id="wedding-locations-error" className="text-red-600">{errors.locations}</p>}
+          </div>
+
+          {/* Only Catering and Venue need it. When hidden, the value is kept but not checked. */}
+          {showGuests && <div className="w-full sm:max-w-xs">
+            <label htmlFor="wedding-guests">{t.planner.guests}</label>
+            <p id="wedding-guests-hint" className="text-sm text-foreground/70">
+              {details.services.includes(SERVICE_ID.CATERING) ? t.planner.guestsHintCatering : t.planner.guestsHintVenue}
+            </p>
+            <CustomInput
+              id="wedding-guests"
+              type="text"
+              inputMode="numeric"
+              autoComplete="off"
+              error={Boolean(errors.pax)}
+              aria-describedby={`wedding-guests-hint${errors.pax ? " wedding-guests-error" : ""}`}
+              value={details.pax ? String(details.pax) : ""}
+              className="min-h-11 w-full"
+              onChange={(e) => {
+                // Digits only, and one digit past the limit so "over 100,000" can still be typed and explained.
+                const digits = e.target.value.replace(/\D/g, "").slice(0, MAX_PAX_DIGITS + 1);
+                updateWeddingDetails({ pax: Number(digits) || 0 });
+                clearError("pax");
+              }}
+            />
+            {errors.pax && <p id="wedding-guests-error" className="text-red-600">{errors.pax}</p>}
+          </div>}
+
+          <fieldset className="min-w-0">
+            <legend>{t.planner.weddingDate}</legend>
+            <div className="mt-1 flex flex-col">
+              {DATE_MODES.map((mode) => (
+                <label key={mode} className="flex min-h-11 cursor-pointer items-center gap-3">
+                  <input type="radio" name="wedding-date-mode" value={mode} checked={dateMode === mode}
+                    onChange={() => chooseDateMode(mode)} className="size-5 accent-(--positive-tertiary)" />
+                  {mode === "none" ? t.planner.dateNone : mode === "exact" ? t.planner.dateExact : t.planner.dateMonth}
+                </label>
+              ))}
+            </div>
+            {dateMode === "exact" && <div className="mt-2 w-full sm:max-w-xs">
+              <label htmlFor="wedding-date">{t.planner.dateLabel}</label>
+              <CustomInput id="wedding-date" type="date" className="min-h-11 w-full"
+                value={weddingDateMode(details.date) === "exact" ? details.date! : ""}
+                onChange={(e) => updateWeddingDetails({ date: e.target.value || null })} />
+            </div>}
+            {dateMode === "month" && <div className="mt-2 grid max-w-md grid-cols-2 gap-3">
+              <div>
+                <label htmlFor="wedding-month">{t.planner.month}</label>
+                <select id="wedding-month" className={selectClass} value={monthYear.month} aria-invalid={Boolean(errors.date) && !monthYear.month}
+                  aria-describedby={errors.date ? "wedding-date-error" : undefined} onChange={(e) => pickMonthYear("month", e.target.value)}>
+                  <option value="">{t.planner.chooseMonth}</option>
+                  {MONTHS.map((month) => <option key={month} value={month}>{monthName(month)}</option>)}
+                </select>
+              </div>
+              <div>
+                <label htmlFor="wedding-year">{t.planner.year}</label>
+                <select id="wedding-year" className={selectClass} value={monthYear.year} aria-invalid={Boolean(errors.date) && !monthYear.year}
+                  aria-describedby={errors.date ? "wedding-date-error" : undefined} onChange={(e) => pickMonthYear("year", e.target.value)}>
+                  <option value="">{t.planner.chooseYear}</option>
+                  {years.map((year) => <option key={year} value={year}>{year}</option>)}
+                </select>
+              </div>
+            </div>}
+            {errors.date && <p id="wedding-date-error" className="text-red-600">{errors.date}</p>}
+          </fieldset>
+
           <div className="w-full">
             <label htmlFor="wedding-couple">{t.planner.coupleNames}</label>
             <CustomInput
               id="wedding-couple"
-              error={Boolean(errors.coupleName)}
-              aria-describedby={errors.coupleName ? "wedding-couple-error" : undefined}
-              value={weddingDetailsFromStore.coupleName}
+              value={details.coupleName}
               type="text"
               maxLength={WEDDING_PLAN.coupleNameMax}
               placeholder={t.planner.couplePlaceholder}
-              className="w-full"
-              onChange={(e) => {
-                updateWeddingDetails({ coupleName: e.target.value });
-                setErrors((prev) => {
-                  const next = { ...prev };
-                  delete next.coupleName;
-                  return next;
-                });
-              }}
-            ></CustomInput>
-            {errors.coupleName && <p id="wedding-couple-error" className="text-red-600">{errors.coupleName}</p>}
-          </div>
-          <div className="flex flex-row gap-4">
-            <div className="w-full">
-              <label htmlFor="wedding-date">{t.planner.weddingDate}</label>
-              <CustomInput
-                id="wedding-date"
-                error={Boolean(errors.date)}
-                aria-describedby={errors.date ? "wedding-date-error" : undefined}
-                value={weddingDetailsFromStore.date ?? ""}
-                type="date"
-                className="w-full"
-                onChange={(e) => {
-                  updateWeddingDetails({ date: e.target.value || null });
-                  setErrors((prev) => {
-                    const next = { ...prev };
-                    delete next.date;
-                    return next;
-                  });
-                }}
-              ></CustomInput>
-              {errors.date && <p id="wedding-date-error" className="text-red-600">{errors.date}</p>}
-            </div>
-            <div className="w-full">
-              <label htmlFor="wedding-guests">{t.planner.guests}</label>
-              <CustomInput
-                id="wedding-guests"
-                error={Boolean(errors.pax)}
-                aria-describedby={errors.pax ? "wedding-guests-error" : undefined}
-                value={weddingDetailsFromStore.pax ?? 0}
-                type="number"
-                className="w-full"
-                onChange={(e) => {
-                  updateWeddingDetails({ pax: Number(e.target.value) });
-                  setErrors((prev) => {
-                    const next = { ...prev };
-                    delete next.pax;
-                    return next;
-                  });
-                }}
-              ></CustomInput>
-              {errors.pax && <p id="wedding-guests-error" className="text-red-600">{errors.pax}</p>}
-            </div>
-          </div>
-
-          <div>
-            <p id="wedding-locations-label">{t.planner.locations}</p>
-            <div id="wedding-locations" role="group" aria-labelledby="wedding-locations-label"
-              aria-describedby={errors.locations ? "wedding-locations-error" : undefined} className="flex flex-wrap gap-2 text-xs">
-              {latestLocations.map((l) => {
-                return (
-                  <MainButton
-                    variant="choice"
-                    size="small"
-                    type="button"
-                    aria-pressed={weddingDetailsFromStore.locations.includes(
-                      l.id,
-                    )}
-                    key={l.id}
-                    onClick={() => {
-                      toggleSelectLocation(l.id);
-                      setErrors((prev) => {
-                        const next = { ...prev };
-                        delete next.locations;
-                        return next;
-                      });
-                    }}
-                  >
-                    {l.locationName}
-                  </MainButton>
-                );
-              })}
-            </div>
-            {errors.locations && <p id="wedding-locations-error" className="text-red-600">{errors.locations}</p>}
+              className="min-h-11 w-full"
+              onChange={(e) => updateWeddingDetails({ coupleName: e.target.value })}
+            />
           </div>
         </div>
       </div>
-      <ServiceSelector
-        servicesList={latestServices}
-        errors={errors}
-        onFieldChange={() => {
-          setErrors((prev) => {
-            const next = { ...prev };
-            delete next.services;
-            return next;
-          });
-        }}
-      />
 
       {PLANS.aiSearchEnabled && <div hidden={searchMode !== "ai"}>
         <AISearchPanel
           locations={latestLocations}
           services={latestServices}
-          validateDetails={() =>
-            Object.keys(validateFields({ ...weddingDetailsFromStore }))
-              .length === 0
-          }
+          validateDetails={() => Object.keys(validateFields({ ...details })).length === 0}
         />
       </div>}
       <div className="flex justify-end gap-2">

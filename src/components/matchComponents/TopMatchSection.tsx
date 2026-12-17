@@ -10,10 +10,13 @@ export default function TopMatchSection({
   matches,
   servicesList,
   onSelect,
+  budgetOnly = false,
 }: {
   matches: VendorMatchResult[];
   servicesList: Pick<ServiceType, "id" | "serviceName">[];
   onSelect: (vendorId: number) => void;
+  /** No filters were set, so each pick is simply the cheapest that fits: don't claim it follows preferences. */
+  budgetOnly?: boolean;
 }) {
   const t = useT();
   return (
@@ -22,7 +25,7 @@ export default function TopMatchSection({
       className="min-w-0 rounded-lg border border-(--secondary) bg-white p-4 sm:p-6"
     >
       <h2 id="top-match-heading" className="libre-font text-lg">
-        {t.results.bestPicks}
+        {budgetOnly ? t.results.picksWithinBudget : t.results.bestPicks}
       </h2>
       {/* Padding keeps a chosen card's glow from being clipped by the scrolling row. */}
       <div className="-mx-2 mt-3 flex gap-4 overflow-x-auto px-2 pb-3 pt-2">

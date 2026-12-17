@@ -19,6 +19,7 @@ import { SEARCH } from "@/config/plans";
 import { planHasContent } from "@/config/weddingPlan";
 import { serviceName as displayServiceName, useT } from "@/i18n";
 import MainButton from "./MainButton";
+import { formatWeddingDate, weddingDateMode } from "@/services/others/weddingDate";
 
 type Named = { id: number; name: string };
 const DAY = 24 * 60 * 60 * 1000;
@@ -78,7 +79,9 @@ export default function DashboardPlan({ services }: { services: Named[] }) {
   const resultsUntil = search?.createdAt ? search.createdAt + SEARCH.lifetimeMs : null;
   const resultsReady = !!resultsUntil && now > 0 && resultsUntil > now;
   const chosen = selections.length;
-  const days = details.date ? daysUntil(details.date, now) : null;
+  // Only an exact day has a countdown; a month-only date shows just "December 2027".
+  const days = weddingDateMode(details.date) === "exact" ? daysUntil(details.date!, now) : null;
+  const weddingDate = formatWeddingDate(details.date, t.intl);
   const daysLeft = days === null || days < 0 ? null : days === 0 ? t.dashboard.today : days === 1 ? t.dashboard.tomorrow : t.dashboard.daysLeft(days.toLocaleString(t.intl));
   const savedUntil = (time: number) => new Date(time).toLocaleString(t.intl, { weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit" });
 
@@ -122,8 +125,8 @@ export default function DashboardPlan({ services }: { services: Named[] }) {
         <h1 className="libre-font truncate text-2xl text-(--positive-tertiary) sm:text-3xl">{details.coupleName.trim() || t.dashboard.yourWedding}</h1>
         <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-foreground/70">
           <FiCalendar aria-hidden="true" className="size-4" />
-          {details.date
-            ? <>{new Date(`${details.date}T00:00:00`).toLocaleDateString(t.intl, { day: "numeric", month: "long", year: "numeric" })}
+          {weddingDate
+            ? <>{weddingDate}
               {daysLeft && <span className="rounded-full bg-(--secondary) px-2 py-0.5 text-xs font-medium text-(--positive-tertiary)">{daysLeft}</span>}</>
             : t.dashboard.dateNotSet}
         </p>

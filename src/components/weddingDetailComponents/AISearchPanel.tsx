@@ -9,6 +9,7 @@ import { usePreferenceStore } from "@/store/preferenceStore";
 import type { LocationType, ServiceType } from "@/types/dataTypes";
 import { serviceName, useT } from "@/i18n";
 import { servicesWithoutBudget } from "@/services/others/budgetService";
+import { formatWeddingDate } from "@/services/others/weddingDate";
 
 const suggestions = [
   "Garden wedding",
@@ -188,7 +189,7 @@ export default function AISearchPanel({
             </div>
             <div>
               <dt className="text-foreground/70">{t.planner.ai.weddingDate}</dt>
-              <dd>{details.date}</dd>
+              <dd>{formatWeddingDate(details.date, t.intl) ?? t.planner.dateNone}</dd>
             </div>
             <div>
               <dt className="text-foreground/70">{t.planner.ai.guests}</dt>

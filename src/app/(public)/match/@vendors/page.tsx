@@ -18,6 +18,7 @@ import { SEARCH } from "@/config/plans";
 import { useHistoryParam } from "@/hooks/useHistoryParam";
 import { useFreeSearchUsed } from "@/store/searchUsage";
 import { useT } from "@/i18n";
+import { hasCriteriaValue } from "@/config/serviceCriteria";
 
 // How long a loaded results page is shown without checking the server again.
 const PAGE_CACHE_FRESH_MS = 2 * 60 * 1000;
@@ -46,6 +47,11 @@ export default function VendorSection() {
   const selectedServices = usePreferenceStore((state) => state.weddingDetails.services);
   const selectedLocations = usePreferenceStore((state) => state.weddingDetails.locations);
   const preferences = usePreferenceStore((state) => state.preferencesList);
+  // Which wording fits the results: with no filters they're simply the cheapest in budget; must-haves explain an empty list.
+  const chosenPreferences = preferences.filter((preference) => selectedServices.includes(preference.serviceId));
+  const anyFilter = chosenPreferences.some((preference) => Object.values(preference.criteria ?? {}).some(hasCriteriaValue));
+  const anyMustHave = chosenPreferences.some((preference) =>
+    (preference.requiredFields ?? []).some((key) => hasCriteriaValue(preference.criteria?.[key])));
   const servicesList = useSelectedServices();
   const data = !checking && result.revision === revision ? result.data : null;
   const selectedMatch = !checking && detail?.revision === revision && detail.match.vendor.id === selectedVendorId ? detail.match : null;
@@ -224,12 +230,12 @@ export default function VendorSection() {
           </div>}
           {nothingMatches ? <section aria-labelledby="no-matches-heading" className="flex flex-col items-start gap-3 rounded-lg border border-dashed border-(--tertiary) bg-white p-6 sm:p-8">
             <h2 id="no-matches-heading" className="libre-font text-xl text-(--positive-tertiary)">{t.results.noMatchesTitle}</h2>
-            <p className="max-w-prose text-sm leading-6 text-foreground/70">{t.results.noMatchesText}</p>
+            <p className="max-w-prose text-sm leading-6 text-foreground/70">{anyMustHave ? t.results.noMatchesText : t.results.noMatchesBudget}</p>
             {freeSearchUsed
               ? <MainButton size="small" href={paymentRoute()}>{t.results.getPlusToSearch}</MainButton>
               : <MainButton size="small" href={ROUTES.weddingPlan}>{t.results.editPreferences}</MainButton>}
           </section>
-          : <TopMatchSection matches={topMatches} servicesList={servicesList} onSelect={selectVendor} />}
+          : <TopMatchSection budgetOnly={!anyFilter} matches={topMatches} servicesList={servicesList} onSelect={selectVendor} />}
           {(data.total > 0 || data.lockedCount > 0 || serviceFilter !== null) && <AllMatchSection matches={otherMatches} lockedCount={data.lockedCount} topMatches={topMatches} servicesList={servicesList} onSelect={selectVendor} activeServiceId={serviceFilter} loading={result.filter !== serviceFilter || pageLoading} onServiceChange={(id) => { setServiceFilter(id); setPage(1); }} />}
           {data.pageCount > 1 && <nav aria-label={t.results.pagesAria} className="flex items-center justify-center gap-4">
             <MainButton size="small" variant="secondary" disabled={busy || data.page <= 1} onClick={() => goToPage(data.page - 1)}>{t.results.previous}</MainButton>

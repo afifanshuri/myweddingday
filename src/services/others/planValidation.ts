@@ -10,10 +10,11 @@ const list = (value: unknown) => Array.isArray(value) ? value : [];
 const unique = <T,>(values: T[]) => [...new Set(values)];
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
+/** A wedding date is an exact day (YYYY-MM-DD) or, for couples who only know the month, YYYY-MM. */
 function validDate(value: unknown): string | null {
-  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
-  const date = new Date(`${value}T00:00:00Z`);
-  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value ? value : null;
+  if (typeof value !== "string" || !/^\d{4}-\d{2}(-\d{2})?$/.test(value)) return null;
+  const date = new Date(`${value.length === 7 ? `${value}-01` : value}T00:00:00Z`);
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, value.length) === value ? value : null;
 }
 
 function amount(value: unknown, max: number) {

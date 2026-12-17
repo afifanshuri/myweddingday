@@ -5,6 +5,8 @@ import { usePreferenceStore } from "@/store/preferenceStore";
 import { useLocationNames } from "@/hooks/useLocationNames";
 import { getBudgetSummary, isValidBudget } from "@/services/others/budgetService";
 import { SERVICE_CRITERIA, SERVICE_ID, hasCriteriaValue, type CriteriaValue } from "@/config/serviceCriteria";
+import { formatWeddingDate } from "@/services/others/weddingDate";
+import { needsGuestCount } from "@/services/others/fieldValidationService";
 import { criteriaLabel, optionLabel, serviceName, useT, type Messages } from "@/i18n";
 
 function criteriaValueText(t: Messages, value: CriteriaValue): string {
@@ -35,6 +37,12 @@ export default function SearchConfirmDialog({ open, onClose, onConfirm }: {
       .map((field) => `${criteriaLabel(t, field)}: ${criteriaValueText(t, preference!.criteria![field.key])}`);
     return items.length ? [{ id, items }] : [];
   });
+  // Set filters that aren't must-haves: they only move matching packages higher.
+  const preferredCount = details.services.reduce((count, id) => {
+    const preference = preferences.find((item) => item.serviceId === id);
+    return count + (SERVICE_CRITERIA[id] ?? []).filter((field) =>
+      !preference?.requiredFields?.includes(field.key) && hasCriteriaValue(preference?.criteria?.[field.key])).length;
+  }, 0);
 
   return <CustomDialog open={open} onClose={onClose} onConfirm={onConfirm} title={c.title}
     cancelLabel={c.goBack} confirmLabel={c.continue}>
@@ -42,14 +50,12 @@ export default function SearchConfirmDialog({ open, onClose, onConfirm }: {
     <dl className="mt-4 space-y-3 rounded-xl bg-(--secondary) p-4 text-sm">
       <div>
         <dt className="text-foreground/70">{c.date}</dt>
-        <dd>{details.date
-          ? new Date(`${details.date}T00:00:00`).toLocaleDateString(t.intl, { day: "numeric", month: "long", year: "numeric" })
-          : c.notSet}</dd>
+        <dd>{formatWeddingDate(details.date, t.intl) ?? t.planner.dateNone}</dd>
       </div>
-      <div>
+      {needsGuestCount(details.services) && <div>
         <dt className="text-foreground/70">{t.planner.ai.guests}</dt>
         <dd className="tabular-nums">{details.pax ? details.pax.toLocaleString(t.intl) : c.notSet}</dd>
-      </div>
+      </div>}
       <div>
         <dt className="text-foreground/70">{c.locations}</dt>
         {/* An empty list means the names couldn't load; the search itself sends the ids, so it still works. */}
@@ -70,16 +76,21 @@ export default function SearchConfirmDialog({ open, onClose, onConfirm }: {
           </ul>
         </dd>
       </div>
-      {mustHaves.length > 0 && <div>
-        <dt className="text-foreground/70">{t.planner.mustHave}</dt>
-        <dd>
+      <div>
+        <dt className="text-foreground/70">{c.filters}</dt>
+        <dd className="space-y-1">
+          {mustHaves.length === 0 && preferredCount === 0 && <p>{c.filtersNone}</p>}
+          {mustHaves.length > 0 && <>
+          <p className="font-medium">{t.planner.mustHave}</p>
           <ul className="space-y-0.5">
             {mustHaves.map(({ id, items }) => <li key={id} className="break-words">
               <span className="font-medium">{serviceName(t, id, details.serviceNames[id])}:</span> {items.join("; ")}
             </li>)}
           </ul>
+          </>}
+          {preferredCount > 0 && <p>{c.preferred(preferredCount)}</p>}
         </dd>
-      </div>}
+      </div>
       {plannedSen !== null && <div className="flex flex-wrap justify-between gap-x-3 border-t border-(--tertiary) pt-3 font-medium">
         <dt>{c.totalBudget}</dt>
         <dd className="tabular-nums">{money(plannedSen)}</dd>
