@@ -108,10 +108,12 @@ input {
 .knot-trace {
   stroke-dasharray: 100;
   animation: knot-trace 2.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  /* --knot-phase: set by LoadingScreen so a loader that follows another keeps the knot's place (TASK-103). */
+  animation-delay: var(--knot-phase, 0ms);
 }
 
 .knot-trace-delayed {
-  animation-delay: 0.25s;
+  animation-delay: calc(var(--knot-phase, 0ms) + 0.25s);
 }
 
 @keyframes knot-trace {

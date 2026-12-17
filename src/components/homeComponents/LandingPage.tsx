@@ -5,7 +5,6 @@ import MainButton from "@/components/commonComponents/MainButton";
 import Navbar from "@/components/commonComponents/Navbar";
 import HowItWorks from "@/components/homeComponents/HowItWorks";
 import RotatingService from "@/components/homeComponents/RotatingService";
-import { motion } from "motion/react";
 import Image from "next/image";
 import { useEffect } from "react";
 import { useServiceStore } from "@/store/serviceStore";
@@ -39,11 +38,8 @@ export default function LandingPage() {
           />
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true, amount: 0.3 }}
+        {/* No entrance fade: the headline and button must show before (or without) scripts (TASK-99). */}
+        <div
           className="relative z-10 flex flex-col xl:w-1/2 items-center mx-auto text-center text-white"
         >
           <h1 className="libre-font text-[clamp(1.5rem,7vw,2.25rem)] xl:text-[54px] leading-tight mb-8 font-light tracking-tighter">
@@ -60,10 +56,13 @@ export default function LandingPage() {
             {t.landing.heroText}
           </p>
           <div className="flex flex-row gap-2 mb-2">
-            <MainButton href={ROUTES.login}>{t.landing.startPlanning}</MainButton>
+            {/* Light on the dark photo, so it reads as the main action rather than a disabled one (TASK-99). */}
+            <MainButton href={ROUTES.login} className="border-white bg-(--background) text-(--positive-tertiary) hover:bg-white focus-visible:outline-white">
+              {t.landing.startPlanning}
+            </MainButton>
           </div>
           <p>{t.landing.heroMeta}</p>
-        </motion.div>
+        </div>
       </div>
       <StarVendors />
       <HowItWorks />
