@@ -7,6 +7,7 @@ import { FiChevronDown, FiChevronLeft } from "react-icons/fi";
 import Link from "next/link";
 import { flushSync } from "react-dom";
 import { ROUTES } from "@/config/routes";
+import { stepArrival } from "./stepArrival";
 import MainButton from "@/components/commonComponents/MainButton";
 import { ProgressBar } from "@/components/commonComponents/ProgressBar";
 import AIBudgetInput from "@/components/weddingDetailComponents/BudgetSliderInput";
@@ -99,6 +100,14 @@ export default function ServicePage({ serviceId: currentServiceId }: { serviceId
     });
     document.getElementById(cleared ? `ai-budget-${currentServiceId}` : resetId)?.focus();
   };
+
+  // Arriving by Continue/Back: the step's heading takes focus, so keyboard users start at the top and screen readers
+  // hear which step it is. Runs again when Next.js shows this kept page again.
+  useEffect(() => {
+    if (!stepArrival.focus) return;
+    stepArrival.focus = false;
+    document.getElementById("planner-step-heading")?.focus();
+  }, []);
 
   return (
     <div>

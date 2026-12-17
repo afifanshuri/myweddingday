@@ -321,6 +321,7 @@ const ms: Messages = {
     "Loading your dashboard…": "Memuatkan papan pemuka anda…",
     "Loading your settings…": "Memuatkan tetapan anda…",
     "Loading your plan…": "Memuatkan pelan anda…",
+    "Loading your wedding planner…": "Memuatkan perancang majlis anda…",
     "Opening your form…": "Membuka borang anda…",
   },
   dashboard: {

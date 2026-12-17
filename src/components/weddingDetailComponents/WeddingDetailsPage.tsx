@@ -21,6 +21,7 @@ import AISearchPanel from "./AISearchPanel";
 import { ROUTES, serviceCriteriaRoute } from "@/config/routes";
 import { PLANS } from "@/config/plans";
 import { useT } from "@/i18n";
+import { stepArrival } from "./stepArrival";
 
 /** Form fields in screen order, with the element to focus when that field has an error. */
 const FIELD_ORDER: [keyof WeddingFormErrors, string][] = [
@@ -89,6 +90,9 @@ export default function WeddingDetailsPage({
   };
 
   const showGuests = needsGuestCount(details.services);
+  // Load the first step ahead, so Continue moves on at once (REQ-119).
+  const firstStep = details.services[0];
+  useEffect(() => { if (firstStep) router.prefetch(serviceCriteriaRoute(firstStep)); }, [router, firstStep]);
 
   const validateFields = (current: WeddingDetailType) => {
     const nextErrors: WeddingFormErrors = validateWeddingDetails(current, t.planner.errors);
@@ -107,7 +111,7 @@ export default function WeddingDetailsPage({
   function onSubmit() {
     const nextErrors = validateFields({ ...details });
     if (Object.keys(nextErrors).length === 0) {
-      startNavigation(() => router.push(serviceCriteriaRoute(details.services[0])));
+      startNavigation(() => { stepArrival.focus = true; router.push(serviceCriteriaRoute(details.services[0])); });
       return;
     }
     // Take the user to the first problem; the field's error is read out with it (WCAG 3.3.1).

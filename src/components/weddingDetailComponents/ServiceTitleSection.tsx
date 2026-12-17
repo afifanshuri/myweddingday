@@ -39,9 +39,9 @@ export default function ServiceTitleSection({
   return (
     <div className="flex flex-row gap-4 justify-items-center">
       {retrieveServiceIcon(currentServiceId)}
-      <p className={`text-[30px] ${className}`}>
+      <h1 id="planner-step-heading" tabIndex={-1} className={`text-[30px] font-normal outline-none ${className}`}>
         {serviceName}
-      </p>
+      </h1>
     </div>
   );
 }

@@ -7,7 +7,8 @@ import { useRouter } from "next/navigation";
 import { ROUTES, paymentRoute, serviceCriteriaRoute } from "@/config/routes";
 import { useAccountAccess } from "../commonComponents/AccountAccessProvider";
 import { useFreeSearchUsed } from "@/store/searchUsage";
-import { useRef, useState, useTransition, type ReactNode } from "react";
+import { useEffect, useRef, useState, useTransition, type ReactNode } from "react";
+import { stepArrival } from "./stepArrival";
 import SearchConfirmDialog from "./SearchConfirmDialog";
 import Link from "next/link";
 import { servicesWithoutBudget } from "@/services/others/budgetService";
@@ -37,15 +38,11 @@ export default function DirectionButtons({ children, canContinue }: { children?:
   const currentServicePlanPage = useServiceStore(
     (state) => state.currentActiveServicePage,
   );
-  const changePage = (direction: string, confirmed = false) => {
-    if (direction === "next" && canContinue && !canContinue()) return;
+  const currIndex = serviceChoiceList.findIndex((e) => e === currentServicePlanPage);
+  const pathFor = (direction: string) => {
     const mainPage = ROUTES.weddingPlan;
     const matchPage = ROUTES.match;
-    const currIndex = serviceChoiceList.findIndex(
-      (e) => e === currentServicePlanPage,
-    );
-    const nextPath =
-      direction === "back"
+    return direction === "back"
         ? currentPath === ROUTES.weddingPlan
           ? ROUTES.home
           : currIndex - 1 < 0
@@ -54,7 +51,19 @@ export default function DirectionButtons({ children, canContinue }: { children?:
         : currIndex + 1 > serviceChoiceList.length - 1
           ? matchPage
           : serviceCriteriaRoute(serviceChoiceList[currIndex + 1]);
-    if (nextPath === matchPage) {
+  };
+
+  // Fetch the neighbouring steps ahead, so Continue and Back usually find them ready.
+  const backPath = pathFor("back");
+  const forwardPath = pathFor("next");
+  useEffect(() => {
+    for (const path of [backPath, forwardPath]) if (path !== ROUTES.match && path !== ROUTES.home) router.prefetch(path);
+  }, [router, backPath, forwardPath]);
+
+  const changePage = (direction: string, confirmed = false) => {
+    if (direction === "next" && canContinue && !canContinue()) return;
+    const nextPath = pathFor(direction);
+    if (nextPath === ROUTES.match) {
       if (submitted.current) return;
       const missing = servicesWithoutBudget(serviceChoiceList, usePreferenceStore.getState().preferencesList);
       setMissingBudgets(missing);
@@ -65,6 +74,8 @@ export default function DirectionButtons({ children, canContinue }: { children?:
       usePreferenceStore.getState().beginManualSearch();
     }
     // Going forward can wait on the next step (or the search) to load, so Continue shows it's working.
+    stepArrival.focus = nextPath !== ROUTES.match && nextPath !== ROUTES.home;
+    // Continue shows it's working while the next page loads.
     if (direction === "next") startNavigation(() => router.push(nextPath));
     else router.push(nextPath);
   };
